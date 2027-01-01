@@ -1,0 +1,12 @@
+# Внутренние заметки и ТЗ
+agent-builder-frontend.md
+agent-builder-ideas.md
+
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcresult
