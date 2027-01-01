@@ -1,54 +1,54 @@
 # Perturabo
 
-Конструктор ИИ-агентов для macOS. Опиши задачу своими словами, получи готовый черновик агента, проверь его в чате и запусти. Для сложных задач агенты объединяются в группы и передают результат друг другу.
+An AI agent builder for macOS. Describe a task in your own words, get a ready draft of an agent, try it in chat and run it. For complex tasks, agents team up in groups and pass results to each other.
 
-![Главная](docs/screenshots/home.jpg)
+![Home](docs/screenshots/home.jpg)
 
-> Проект в разработке. На скриншотах демонстрационные данные.
+> Work in progress. The screenshots show demo data.
 
-## Возможности
+## Features
 
-### Создание агента
+### Creating an agent
 
-Вместо длинной анкеты сразу появляется черновик: инструкции, инструменты, расписание и лимиты. Догадки отмечены, их можно оставить или изменить. Правки вносятся руками или словами: «сделай сводку короче», «присылай в 18:30». Рядом чат, чтобы проверить агента до сохранения.
+Instead of a long form you get a draft right away: instructions, tools, schedule and limits. Guesses are marked, so you can keep or change them. Edit by hand or in words: “make the digest shorter”, “send it at 18:30”. A chat next to the draft lets you try the agent before saving.
 
-![Черновик агента](docs/screenshots/create-agent.jpg)
+![Agent draft](docs/screenshots/create-agent.jpg)
 
-### Группы агентов
+### Agent groups
 
-Сложная задача раскладывается на шаги, а шаги собираются в граф мышью. Агенты без связи между собой работают одновременно, остальные ждут результатов. Во время запуска видно, кто работает, кто ждёт и кто закончил.
+A complex task is split into steps, and you arrange the steps into a graph with the mouse. Agents that are not linked work at the same time, the others wait for results. During a run you can see who is working, who is waiting and who is done.
 
-![Группа агентов](docs/screenshots/group.jpg)
+![Agent group](docs/screenshots/group.jpg)
 
-### Запуски
+### Runs
 
-Журнал всех запусков: состояние, длительность, число шагов и стоимость. Каждый запуск открывается по шагам. Если действию нужно разрешение, агент остановится и спросит.
+A log of every agent run: status, duration, number of steps and cost. Open any run to see it step by step. If an action needs permission, the agent stops and asks.
 
-![Запуски](docs/screenshots/runs.jpg)
+![Runs](docs/screenshots/runs.jpg)
 
-### Внешний вид
+### Appearance
 
-Интерактивный мозг реагирует на курсор и на работу агентов. Цвет всего интерфейса задаётся в RGB и меняется сразу. Языки: русский и английский.
+An interactive brain reacts to the cursor and to working agents. The accent colour of the whole interface is set in RGB and changes instantly. Languages: English and Russian.
 
-![Настройки](docs/screenshots/settings.jpg)
+![Settings](docs/screenshots/settings.jpg)
 
-### А ещё
+### And more
 
-- Готовые шаблоны и подключения к Jira и Telegram.
-- Версии агента: сравнение и возврат к прежней.
-- Значок в строке меню: кто работает и кто ждёт ответа.
-- Управление с клавиатуры, поддержка «Уменьшить движение» и «Увеличить контраст».
+- Ready-made templates, and connections for Jira and Telegram.
+- Agent versions: compare them and go back to an earlier one.
+- A menu bar icon that shows who is running and who is waiting for you.
+- Keyboard control, with support for Reduce Motion and Increase Contrast.
 
-## Технологии
+## Tech
 
-- Swift, SwiftUI и AppKit
-- Metal для мозга
-- Swift Charts для графиков
-- macOS 14 и новее, без сторонних библиотек
+- Swift, SwiftUI and AppKit
+- Metal for the brain
+- Swift Charts for charts
+- macOS 14 or later, no third-party libraries
 
-## Запуск
+## Getting started
 
-Нужны macOS 14 или новее и Xcode.
+You need macOS 14 or later and Xcode.
 
 ```bash
 git clone https://github.com/iskendernarynbaev-lab/perturabo.git
@@ -56,4 +56,4 @@ cd perturabo/Perturabo-frontend
 ./run.sh
 ```
 
-Тесты: `./test.sh`. Подробности для разработки: [Perturabo-frontend/README.md](Perturabo-frontend/README.md).
+Tests: `./test.sh`. Development notes: [Perturabo-frontend/README.md](Perturabo-frontend/README.md).

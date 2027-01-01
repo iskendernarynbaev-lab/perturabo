@@ -1,32 +1,33 @@
-# AgentBuilder: фронтенд
+# AgentBuilder: frontend
 
-Готовы шаги 1 (мозг), 2 (каркас), 3 (Главная), 4 (создание агента), 5 (шаблон Jira и подключения), 6 (агенты и запуски), 7 (настройки и строка меню) и 8 (полировка). Ещё есть группы агентов с интерактивным графом (`Features/Groups`, правила графа в `Models/Group.swift`).
+The macOS app: Home with the brain, agents, groups with an interactive graph, templates, runs, connections, settings and the menu bar icon.
 
-    ./run.sh            # собрать и запустить
-    ./test.sh           # тесты
+    ./run.sh            # build and launch
+    ./test.sh           # tests
     CONFIG=Release ./run.sh
 
-Или открыть `AgentBuilder.xcodeproj` в Xcode. Проект создан из `project.yml`: после добавления файлов выполнить `xcodegen generate`.
+Or open `AgentBuilder.xcodeproj` in Xcode. The project is generated from `project.yml`: run `xcodegen generate` after adding files.
 
-- `AgentBuilder/Backend/AgentBackend.swift`: протокол, единственное, что знают экраны. `MockBackend` создаётся только в `AgentBuilderApp`.
-- Меню «Отладка» (только Debug): сценарии, события мозга, окно со всеми компонентами.
-- `AgentBuilder/DesignSystem/`: цвета, шрифты, состояния, компоненты.
-- `AgentBuilder/Brain/`: рендер и состояния мозга. Числа движения собраны в `BrainRenderer.Tuning`.
-- `AgentBuilder/Resources/BrainShaders.msl`: шейдеры, собираются при запуске приложения.
-- `Tools/generate-brain.sh`: заново строит форму и дорожки (`brain.bin`).
-- Замер нагрузки (Debug): `-measure YES` держит окно поверх остальных и пишет кадры в секунду в stderr.
-- Кадр в PNG без окна (Debug): параметры описаны в `BrainSnapshot.swift`.
+- `AgentBuilder/Backend/AgentBackend.swift`: the protocol, the only thing screens know about. `MockBackend` is created only in `AgentBuilderApp`.
+- `AgentBuilder/Features/Groups/`: agent groups. The graph rules are in `Models/Group.swift`.
+- The Debug menu (Debug builds only): scenarios, brain events and a window with all components.
+- `AgentBuilder/DesignSystem/`: colours, fonts, statuses, components.
+- `AgentBuilder/Brain/`: brain rendering and states. Motion constants live in `BrainRenderer.Tuning`.
+- `AgentBuilder/Resources/BrainShaders.msl`: shaders, compiled when the app starts.
+- `Tools/generate-brain.sh`: rebuilds the shape and the traces (`brain.bin`).
+- Measuring load (Debug): `-measure YES` keeps the window on top and writes frames per second to stderr.
+- Rendering a frame to PNG without a window (Debug): see the options in `BrainSnapshot.swift`.
 
-## Языки
+## Languages
 
-Русский и английский, переключаются в «Настройках» без перезапуска. Строки лежат в `AgentBuilder/Resources/Localizable.xcstrings`.
-В экранах пиши обычный `Text("…")`, в моделях, меню и окнах подтверждения `L("…")`. Тексты тестовых данных отдельно, в `Backend/MockText.swift`.
-После новых строк: `./run.sh build && python3 Tools/check-strings.py` покажет, чему не хватает перевода.
+English and Russian, switched in Settings without a restart. Strings live in `AgentBuilder/Resources/Localizable.xcstrings`, with Russian as the source language.
+Use plain `Text("…")` in screens and `L("…")` in models, menus and confirmation dialogs. Test data texts are separate, in `Backend/MockText.swift`.
+After adding strings, `./run.sh build && python3 Tools/check-strings.py` shows what is missing a translation.
 
-## Шрифты
+## Fonts
 
-Только системные: широкий SF Pro для заголовков и чисел, обычный для текста, SF Mono для данных. Всё в `DesignSystem/Theme.swift`.
+System fonts only: expanded SF Pro for titles and numbers, regular SF Pro for text, SF Mono for data. All in `DesignSystem/Theme.swift`.
 
-## Подключения
+## Connections
 
-Токены не сохраняются и никуда не отправляются. Чтобы увидеть отказ, введи вместо токена `wrong`.
+Tokens are not saved or sent anywhere. To see a rejected token, enter `wrong`.
