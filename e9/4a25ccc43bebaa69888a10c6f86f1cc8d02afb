@@ -1,0 +1,21 @@
+.gitignore
+  s_734a3501335fd3::t_be7deab8bd6b9f 1-12
+README.md
+  s_734a3501335fd3::t_ac08b3503ccab2 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e94a25ccc43bebaa69888a10c6f86f1cc8d02afb",
+  "prompts": {},
+  "sessions": {
+    "s_734a3501335fd3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c79dfdf2-b8d9-4cd3-a3ca-3113296564c5",
+        "model": "unknown"
+      },
+      "human_author": "iskendernarynbaev-lab <iskender.narynbaev@gmail.com>"
+    }
+  }
+}
