@@ -1,0 +1,195 @@
+Perturabo-frontend/README.md
+  s_734a3501335fd3::t_5cc244d80a245d 1-32
+Perturabo-frontend/.gitignore
+  s_734a3501335fd3::t_ff7442d9567045 1-3
+Perturabo-frontend/AgentBuilder.xcodeproj/project.pbxproj
+  s_734a3501335fd3::t_7ee4807b33046f 1-896
+Perturabo-frontend/AgentBuilder.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+  s_734a3501335fd3::t_250ca6b90a1e4f 1-7
+Perturabo-frontend/AgentBuilder.xcodeproj/xcshareddata/xcschemes/AgentBuilder.xcscheme
+  s_734a3501335fd3::t_2889e022615a05 1-116
+Perturabo-frontend/AgentBuilder/App/AgentBuilderApp.swift
+  s_734a3501335fd3::t_96b8f8e5902120 1-83
+Perturabo-frontend/AgentBuilder/App/AppModel.swift
+  s_734a3501335fd3::t_7069dfa82f4ff6 1-402
+Perturabo-frontend/AgentBuilder/App/LoadedContent.swift
+  s_734a3501335fd3::t_d810d2e68f2677 1-30
+Perturabo-frontend/AgentBuilder/App/Loader.swift
+  s_734a3501335fd3::t_07fddc6ff5a81c 1-44
+Perturabo-frontend/AgentBuilder/App/MainWindow.swift
+  s_734a3501335fd3::t_bbf2146a46e737 1-203
+Perturabo-frontend/AgentBuilder/App/Preferences.swift
+  s_734a3501335fd3::t_b9401c162c75a5 1-42
+Perturabo-frontend/AgentBuilder/Backend/AgentBackend.swift
+  s_734a3501335fd3::t_683b0ccde8d349 1-121
+Perturabo-frontend/AgentBuilder/Backend/MockBackend.swift
+  s_734a3501335fd3::t_6a27cec088808f 1-564
+Perturabo-frontend/AgentBuilder/Backend/MockData.swift
+  s_734a3501335fd3::t_1b0e6ef04a43be 1-163
+Perturabo-frontend/AgentBuilder/Backend/MockGroups.swift
+  s_734a3501335fd3::t_d8d9cf23f057bb 1-212
+Perturabo-frontend/AgentBuilder/Backend/MockText.swift
+  s_734a3501335fd3::t_b1d67963f65b7e 1-143
+Perturabo-frontend/AgentBuilder/Brain/BrainGeometry.swift
+  s_734a3501335fd3::t_14a2c2f9803adf 1-43
+Perturabo-frontend/AgentBuilder/Brain/BrainRenderer.swift
+  s_734a3501335fd3::t_bb898bbf10fb1b 1-344
+Perturabo-frontend/AgentBuilder/Brain/BrainSnapshot.swift
+  s_734a3501335fd3::t_5f9397096fb147 1-67
+Perturabo-frontend/AgentBuilder/Brain/BrainState.swift
+  s_734a3501335fd3::t_e1c6a963b283dc 1-36
+Perturabo-frontend/AgentBuilder/Brain/BrainView.swift
+  s_734a3501335fd3::t_4eb4c937b25e95 1-169
+Perturabo-frontend/AgentBuilder/DesignSystem/Components/BeforeAfter.swift
+  s_734a3501335fd3::t_de5a8e4e50e7fd 1-33
+Perturabo-frontend/AgentBuilder/DesignSystem/Components/Buttons.swift
+  s_734a3501335fd3::t_71a182dab85f19 1-110
+Perturabo-frontend/AgentBuilder/DesignSystem/Components/Cards.swift
+  s_734a3501335fd3::t_774d42f6216f17 1-151
+Perturabo-frontend/AgentBuilder/DesignSystem/Components/Chat.swift
+  s_734a3501335fd3::t_b8d687684bab06 1-80
+Perturabo-frontend/AgentBuilder/DesignSystem/Components/Inputs.swift
+  s_734a3501335fd3::t_045a2db88e3eaa 1-87
+Perturabo-frontend/AgentBuilder/DesignSystem/Components/LimitsForm.swift
+  s_734a3501335fd3::t_7b4a698568ebdf 1-33
+Perturabo-frontend/AgentBuilder/DesignSystem/Components/Placeholders.swift
+  s_734a3501335fd3::t_8dce30002d105e 1-66
+Perturabo-frontend/AgentBuilder/DesignSystem/Components/RunStepRow.swift
+  s_734a3501335fd3::t_3673eddd2223d0 1-47
+Perturabo-frontend/AgentBuilder/DesignSystem/Components/TabButton.swift
+  s_734a3501335fd3::t_489d1b6bf79a4a 1-41
+Perturabo-frontend/AgentBuilder/DesignSystem/Motion.swift
+  s_734a3501335fd3::t_51a83924bf5bd3 1-42
+Perturabo-frontend/AgentBuilder/DesignSystem/RGBColor.swift
+  s_734a3501335fd3::t_82f273c8a90f85 1-75
+Perturabo-frontend/AgentBuilder/DesignSystem/Status.swift
+  s_734a3501335fd3::t_b5a9f7e515b2e6 1-77
+Perturabo-frontend/AgentBuilder/DesignSystem/Theme.swift
+  s_734a3501335fd3::t_6c69d2ecb2aa16 1-90
+Perturabo-frontend/AgentBuilder/Features/Agents/AgentPage.swift
+  s_734a3501335fd3::t_b764ee45005a4e 1-129
+Perturabo-frontend/AgentBuilder/Features/Agents/AgentPageView.swift
+  s_734a3501335fd3::t_a9e8f74d0e30cb 1-347
+Perturabo-frontend/AgentBuilder/Features/Agents/AgentTile.swift
+  s_734a3501335fd3::t_b5ba5219f75000 1-41
+Perturabo-frontend/AgentBuilder/Features/Agents/AgentsView.swift
+  s_734a3501335fd3::t_6450b3fee84617 1-64
+Perturabo-frontend/AgentBuilder/Features/Approvals/ApprovalsOverlay.swift
+  s_734a3501335fd3::t_aaadebe0c1738e 1-66
+Perturabo-frontend/AgentBuilder/Features/Connections/ConnectionEditor.swift
+  s_734a3501335fd3::t_6dbaca8646a48d 1-159
+Perturabo-frontend/AgentBuilder/Features/Connections/ConnectionForm.swift
+  s_734a3501335fd3::t_d3b6bda66fa308 1-179
+Perturabo-frontend/AgentBuilder/Features/Connections/ConnectionsView.swift
+  s_734a3501335fd3::t_2d19e259d1f391 1-84
+Perturabo-frontend/AgentBuilder/Features/CreateAgent/CreateAgentView.swift
+  s_734a3501335fd3::t_a9bf96a0ae0abf 1-128
+Perturabo-frontend/AgentBuilder/Features/CreateAgent/DraftEditor.swift
+  s_734a3501335fd3::t_c3136dd79746f1 1-355
+Perturabo-frontend/AgentBuilder/Features/CreateAgent/DraftView.swift
+  s_734a3501335fd3::t_8bb21bd371a5d7 1-309
+Perturabo-frontend/AgentBuilder/Features/CreateAgent/EditBar.swift
+  s_734a3501335fd3::t_a47d50f34a66e7 1-74
+Perturabo-frontend/AgentBuilder/Features/CreateAgent/TestChatView.swift
+  s_734a3501335fd3::t_7d1d960fd9c5c4 1-87
+Perturabo-frontend/AgentBuilder/Features/CreateAgent/TriggerForm.swift
+  s_734a3501335fd3::t_d4ae219f526ca8 1-128
+Perturabo-frontend/AgentBuilder/Features/Debug/ComponentGallery.swift
+  s_734a3501335fd3::t_ff2794ce16b788 1-107
+Perturabo-frontend/AgentBuilder/Features/Debug/DebugCommands.swift
+  s_734a3501335fd3::t_67c90e05e5f6bf 1-27
+Perturabo-frontend/AgentBuilder/Features/Groups/GroupCanvas.swift
+  s_734a3501335fd3::t_a5e0305d3be6d7 1-325
+Perturabo-frontend/AgentBuilder/Features/Groups/GroupInspector.swift
+  s_734a3501335fd3::t_2c2be89ef2258f 1-165
+Perturabo-frontend/AgentBuilder/Features/Groups/GroupPage.swift
+  s_734a3501335fd3::t_d058327b7f875b 1-199
+Perturabo-frontend/AgentBuilder/Features/Groups/GroupPageView.swift
+  s_734a3501335fd3::t_4eaaf68c86a884 1-145
+Perturabo-frontend/AgentBuilder/Features/Groups/GroupsView.swift
+  s_734a3501335fd3::t_09d6f361c9645d 1-169
+Perturabo-frontend/AgentBuilder/Features/Home/HomeView.swift
+  s_734a3501335fd3::t_010a7dbef1024c 1-210
+Perturabo-frontend/AgentBuilder/Features/MenuBar/MenuBarContent.swift
+  s_734a3501335fd3::t_2538f9d0ad7ddc 1-86
+Perturabo-frontend/AgentBuilder/Features/Runs/RunFeed.swift
+  s_734a3501335fd3::t_26f177b0b1e51b 1-46
+Perturabo-frontend/AgentBuilder/Features/Runs/RunPageView.swift
+  s_734a3501335fd3::t_ef390212e977f1 1-81
+Perturabo-frontend/AgentBuilder/Features/Runs/RunsView.swift
+  s_734a3501335fd3::t_35dbac0186760b 1-132
+Perturabo-frontend/AgentBuilder/Features/Settings/LoginItem.swift
+  s_734a3501335fd3::t_0758c3f5017fe5 1-51
+Perturabo-frontend/AgentBuilder/Features/Settings/SettingsView.swift
+  s_734a3501335fd3::t_0eb74d43c0abec 1-200
+Perturabo-frontend/AgentBuilder/Features/Templates/TemplatesView.swift
+  s_734a3501335fd3::t_b64ca670f0cd33 1-19
+Perturabo-frontend/AgentBuilder/Models/Agent.swift
+  s_734a3501335fd3::t_966033dc342b0a 1-101
+Perturabo-frontend/AgentBuilder/Models/AgentDifference.swift
+  s_734a3501335fd3::t_f3e223e8eb25dd 1-59
+Perturabo-frontend/AgentBuilder/Models/Connection.swift
+  s_734a3501335fd3::t_81904f9e8cbd2a 1-60
+Perturabo-frontend/AgentBuilder/Models/Draft.swift
+  s_734a3501335fd3::t_c7d2fc30e598ef 1-75
+Perturabo-frontend/AgentBuilder/Models/Filters.swift
+  s_734a3501335fd3::t_320841ad8f2c86 1-52
+Perturabo-frontend/AgentBuilder/Models/Group.swift
+  s_734a3501335fd3::t_f5633b11b4ca29 1-145
+Perturabo-frontend/AgentBuilder/Models/JiraScope.swift
+  s_734a3501335fd3::t_bfec6eedd1206f 1-26
+Perturabo-frontend/AgentBuilder/Models/Labels.swift
+  s_734a3501335fd3::t_1f8f3e6875932c 1-118
+Perturabo-frontend/AgentBuilder/Models/Localization.swift
+  s_734a3501335fd3::t_1c9e05e0e7e5c9 1-26
+Perturabo-frontend/AgentBuilder/Models/Run.swift
+  s_734a3501335fd3::t_d6c264182cece4 1-72
+Perturabo-frontend/AgentBuilder/Resources/BrainShaders.msl
+  s_734a3501335fd3::t_c949f836c89564 1-287
+Perturabo-frontend/AgentBuilder/Resources/LICENSES.md
+  s_734a3501335fd3::t_2900477291666d 1-7
+Perturabo-frontend/AgentBuilder/Resources/Localizable.xcstrings
+  s_734a3501335fd3::t_711e9acd01b5e3 1-6521
+Perturabo-frontend/Tests/AgentPageTests.swift
+  s_734a3501335fd3::t_4ae21b99391f67 1-180
+Perturabo-frontend/Tests/ConnectionEditorTests.swift
+  s_734a3501335fd3::t_48658b256f3aa6 1-168
+Perturabo-frontend/Tests/DraftEditorTests.swift
+  s_734a3501335fd3::t_bcb7a31b4c310e 1-143
+Perturabo-frontend/Tests/GroupTests.swift
+  s_734a3501335fd3::t_bc48d3e7264b0f 1-134
+Perturabo-frontend/Tests/MockBackendTests.swift
+  s_734a3501335fd3::t_95d18392fe0bfd 1-177
+Perturabo-frontend/Tests/SettingsTests.swift
+  s_734a3501335fd3::t_7652d1d3a0e3b3 1-114
+Perturabo-frontend/Tools/BrainGenerator/main.swift
+  s_734a3501335fd3::t_85c6e1dcd7f828 1-277
+Perturabo-frontend/Tools/check-strings.py
+  s_734a3501335fd3::t_b709c9b03adfb8 1-36
+Perturabo-frontend/Tools/generate-brain.sh
+  s_734a3501335fd3::t_a65b68ce1642e9 1-7
+Perturabo-frontend/project.yml
+  s_734a3501335fd3::t_1e1f3145e16a25 1-60
+Perturabo-frontend/run.sh
+  s_734a3501335fd3::t_dec1efc02e233b 1-12
+Perturabo-frontend/test.sh
+  s_734a3501335fd3::t_e6613175334db0 1-9
+README.md
+  s_734a3501335fd3::t_c678c4f8eaeda2 48-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f96d827a80c9577e4907782b3cf5e547201433f0",
+  "prompts": {},
+  "sessions": {
+    "s_734a3501335fd3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c79dfdf2-b8d9-4cd3-a3ca-3113296564c5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "iskendernarynbaev-lab <iskender.narynbaev@gmail.com>"
+    }
+  }
+}
