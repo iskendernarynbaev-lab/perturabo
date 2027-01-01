@@ -45,3 +45,15 @@
 - Metal для мозга
 - Swift Charts для графиков
 - macOS 14 и новее, без сторонних библиотек
+
+## Запуск
+
+Нужны macOS 14 или новее и Xcode.
+
+```bash
+git clone https://github.com/iskendernarynbaev-lab/perturabo.git
+cd perturabo/Perturabo-frontend
+./run.sh
+```
+
+Тесты: `./test.sh`. Подробности для разработки: [Perturabo-frontend/README.md](Perturabo-frontend/README.md).

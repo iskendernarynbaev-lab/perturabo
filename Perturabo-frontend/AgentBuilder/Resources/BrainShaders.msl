@@ -1,0 +1,287 @@
+// Компилируется при запуске приложения (BrainRenderer), поэтому расширение .msl, а не .metal.
+#include <metal_stdlib>
+using namespace metal;
+
+struct Uniforms {
+    float4x4 viewProj;
+    float4x4 model;
+    float4 accent;      // rgb в линейном пространстве, w = время
+    float4 cursor;      // xy в NDC, z = сила, w = соотношение сторон
+    float4 state;       // x плотность импульсов, y пульсация чипа, z затухание при ошибке, w общая яркость
+    float4 chip;        // xyz центр, w половина стороны
+    float4 viewport;    // xy пиксели, z пикселей на единицу NDC по высоте, w движение (0/1)
+    float4 waves[4];    // xyz источник, w возраст в секундах (< 0 нет волны)
+    float4 eye;
+    float4 place;       // xy центр мозга в NDC, z масштаб
+};
+
+struct BrainVertex { packed_float3 pos; float cavity; packed_float3 normal; float pad; };
+struct Segment { packed_float3 a; float da; packed_float3 b; float db; float width; float seed; float bright; float total; };
+struct Node { packed_float3 p; float radius; float dist; float seed; float kind; float total; };
+
+static float hash(float2 p) { return fract(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+
+static float waveAt(float3 p, constant Uniforms &u) {
+    float s = 0;
+    for (int i = 0; i < 4; i++) {
+        float age = u.waves[i].w;
+        if (age < 0) continue;
+        float fade = 1 - smoothstep(0.7, 1.5, age);
+        if (u.viewport.w < 0.5) { s += fade * smoothstep(0.0, 0.3, age) * 0.5; continue; }
+        float d = distance(p, u.waves[i].xyz) - age * 1.35;
+        float w = d > 0 ? 0.045 : 0.16;
+        s += exp(-d * d / (w * w)) * fade;
+    }
+    return s;
+}
+static float cursorAt(float4 clip, constant Uniforms &u) {
+    float2 d = (clip.xy / clip.w - u.cursor.xy) * float2(u.cursor.w, 1);
+    return exp(-dot(d, d) / (0.055 * u.place.z * u.place.z)) * u.cursor.z;
+}
+// Бегущий импульс: у каждой дорожки свой ритм, часть циклов пропускается.
+static float pulseAt(float d, float seed, float total, constant Uniforms &u) {
+    float period = 1.1 + total + seed * 0.9;
+    float t = u.accent.w * (0.34 + seed * 0.22) + seed * 37.0;
+    float cycle = floor(t / period);
+    float on = 1 - smoothstep(u.state.x - 0.04, u.state.x + 0.04, hash(float2(cycle, seed * 91.7)));
+    float head = fract(t / period) * period;
+    float x = head - d;
+    return on * (x > 0 ? exp(-x / 0.075) : exp(x / 0.008)) * u.viewport.w;
+}
+static float errorDim(float seed, constant Uniforms &u) {
+    return 1 - u.state.z * step(hash(float2(seed, 3.3)), 0.6) * 0.93;
+}
+
+// MARK: поверхность
+
+struct SurfOut { float4 pos [[position]]; float3 w; float3 local; float3 n; float cavity; float cursor; };
+
+vertex SurfOut surfaceVertex(uint id [[vertex_id]], const device BrainVertex *v [[buffer(0)]], constant Uniforms &u [[buffer(1)]]) {
+    SurfOut o;
+    float4 w = u.model * float4(float3(v[id].pos), 1);
+    o.pos = u.viewProj * w;
+    o.w = w.xyz; o.local = v[id].pos;
+    o.n = (u.model * float4(float3(v[id].normal), 0)).xyz;
+    o.cavity = v[id].cavity;
+    o.cursor = cursorAt(o.pos, u);
+    return o;
+}
+fragment float4 surfaceFragment(SurfOut i [[stage_in]], constant Uniforms &u [[buffer(1)]]) {
+    float3 n = normalize(i.n), v = normalize(u.eye.xyz - i.w);
+    float nv = saturate(dot(n, v));
+    float open = 1 - i.cavity;
+    float ao = mix(0.12, 1.0, open);
+    float fres = pow(1 - nv, 3.6);
+
+    float3 key = normalize(float3(-0.5, 0.85, 0.55));
+    float3 hv = normalize(key + v);
+    float spec = pow(saturate(dot(n, hv)), 46.0) * 0.045;
+    float diff = saturate(dot(n, key)) * 0.012;
+
+    // Чип освещает извилины вокруг себя.
+    float3 chipW = (u.model * float4(u.chip.xyz + float3(0, 0, 0.30), 1)).xyz;
+    float3 L = chipW - i.w; float ld = length(L);
+    float chipLight = saturate(dot(n, L / ld)) / (1 + ld * ld * 9) * (0.15 + 0.5 * u.state.y);
+
+    float rim = fres * 1.25 * (0.55 + 0.45 * saturate(n.y * 0.6 + 0.5));
+    float glow = rim + chipLight * ao + i.cursor * (0.05 + 0.28 * pow(1 - nv, 1.5)) * ao;
+    glow += waveAt(i.local, u) * 0.16 * ao;
+    glow += 0.018 * i.cavity;                       // свет из глубины борозд: намёк на прозрачность
+    glow *= u.state.w * (1 - 0.35 * u.state.z);
+
+    float3 c = float3(0.0022, 0.0022, 0.0030) * ao + (diff + spec * ao) * mix(float3(1), u.accent.rgb, 0.6);
+    c += u.accent.rgb * glow * mix(0.35, 1.0, open + fres * 0.3);
+    return float4(c, 1);
+}
+
+// MARK: дорожки
+
+struct LineOut {
+    float4 pos [[position]];
+    float2 px [[center_no_perspective]];
+    float2 a [[flat]]; float2 b [[flat]];
+    float half_w [[flat]]; float seed [[flat]]; float total [[flat]]; float base [[flat]];
+    float2 dist [[flat]];
+    float light; float wave;
+};
+
+vertex LineOut lineVertex(uint vid [[vertex_id]], uint iid [[instance_id]], const device Segment *s [[buffer(0)]],
+                          constant Uniforms &u [[buffer(1)]], constant float &back [[buffer(2)]]) {
+    Segment g = s[iid];
+    float3 la = g.a, lb = g.b;
+    if (back > 0) { la.z = -la.z; lb.z = -lb.z; }
+    float4 ca = u.viewProj * (u.model * float4(la, 1)), cb = u.viewProj * (u.model * float4(lb, 1));
+    float2 hv = u.viewport.xy * 0.5;
+    float2 pa = ca.xy / ca.w * hv, pb = cb.xy / cb.w * hv;
+    float2 dir = pb - pa; float len = max(length(dir), 1e-4); dir /= len;
+    float2 nrm = float2(-dir.y, dir.x);
+    bool end = vid & 1; float side = (vid & 2) ? 1 : -1;
+    float4 c = end ? cb : ca;
+    float hw = max(g.width * u.viewport.z / c.w * 0.5, 0.55);
+    float ext = hw * 5 + 1;
+    float2 p = (end ? pb + dir * ext : pa - dir * ext) + nrm * side * ext;
+    LineOut o;
+    o.pos = float4(p / hv * c.w, c.z, c.w);
+    o.px = p; o.a = pa; o.b = pb; o.half_w = hw;
+    o.seed = g.seed; o.total = g.total; o.dist = float2(g.da, g.db);
+    float3 l = end ? lb : la;
+    o.light = cursorAt(c, u);
+    o.wave = waveAt(l, u);
+    o.base = g.bright * (back > 0 ? 0.10 : 1.0) * errorDim(g.seed, u);
+    return o;
+}
+fragment float4 lineFragment(LineOut i [[stage_in]], constant Uniforms &u [[buffer(1)]]) {
+    float2 ab = i.b - i.a, ap = i.px - i.a;
+    float t = saturate(dot(ap, ab) / max(dot(ab, ab), 1e-4));
+    float d = length(ap - ab * t);
+    float core = 1 - smoothstep(i.half_w - 0.6, i.half_w + 0.6, d);
+    float halo = exp(-d / (i.half_w * 1.6)) * 0.22;
+    float pulse = pulseAt(mix(i.dist.x, i.dist.y, t), i.seed, i.total, u);
+    float e = 0.62 + i.light * 1.5 + pulse * 4.0 + i.wave * 2.6 + u.state.y * 0.25;
+    e *= i.base * u.state.w * (core + halo * (1 + pulse));
+    // Центр импульса уходит в белый.
+    float3 c = u.accent.rgb * e + float3(1) * core * i.base * (pulse * 0.9 + i.wave * 0.25 + i.light * 0.10);
+    return float4(c, 1);
+}
+
+// MARK: узлы и частицы
+
+struct PointOut { float4 pos [[position]]; float2 uv; float e [[flat]]; float hot [[flat]]; float kind [[flat]]; float aa [[flat]]; };
+
+vertex PointOut nodeVertex(uint vid [[vertex_id]], uint iid [[instance_id]], const device Node *nodes [[buffer(0)]],
+                           constant Uniforms &u [[buffer(1)]]) {
+    Node n = nodes[iid];
+    float4 c = u.viewProj * (u.model * float4(float3(n.p) + float3(0, 0, 0.003), 1));
+    float2 q = float2(vid & 1 ? 1 : -1, vid & 2 ? 1 : -1);
+    float r = n.radius * u.viewport.z / c.w;
+    float ext = 2.2;
+    PointOut o;
+    o.pos = c; o.pos.xy += q * ext * r / (u.viewport.xy * 0.5) * c.w;
+    o.uv = q * ext; o.aa = 1.0 / max(r, 1.0); o.kind = n.kind;
+    float pulse = pulseAt(n.dist, n.seed, n.total, u), w = waveAt(n.p, u), l = cursorAt(c, u);
+    float k = errorDim(n.seed, u) * u.state.w;
+    o.e = (0.85 + pulse * 5 + w * 3 + l * 1.8 + u.state.y * 0.4) * k;
+    o.hot = (pulse * 0.9 + w * 0.35 + l * 0.15) * k;
+    return o;
+}
+fragment float4 nodeFragment(PointOut i [[stage_in]], constant Uniforms &u [[buffer(1)]]) {
+    float d = length(i.uv);
+    float disc = 1 - smoothstep(1 - i.aa, 1 + i.aa, d);
+    if (i.kind > 0.5) disc *= 0.12 + 0.88 * smoothstep(0.52 - i.aa, 0.52 + i.aa, d);
+    float halo = exp(-max(d - 0.8, 0.0) * 3.2) * 0.16 * (1 - smoothstep(1.7, 2.2, d));
+    return float4(u.accent.rgb * i.e * (disc + halo) + i.hot * disc, 1);
+}
+
+vertex PointOut particleVertex(uint vid [[vertex_id]], uint iid [[instance_id]], constant Uniforms &u [[buffer(1)]]) {
+    float f = float(iid);
+    float4 h = float4(hash(float2(f, 1)), hash(float2(f, 2)), hash(float2(f, 3)), hash(float2(f, 4)));
+    float t = u.accent.w * 0.05 * (0.4 + h.w);
+    float a = h.x * 6.2832 + t, r = 1.0 + h.y * 0.75;
+    float3 p = float3(cos(a) * r * 1.15, sin(a * 1.0 + h.z) * r * 0.85 + 0.05 * sin(t * 9 + h.z * 9), (h.z - 0.5) * 1.6);
+    float4 c = u.viewProj * (u.model * float4(p, 1));
+    float2 q = float2(vid & 1 ? 1 : -1, vid & 2 ? 1 : -1);
+    float px = (0.0022 + 0.0035 * h.w * h.w) * u.viewport.z / c.w;
+    PointOut o;
+    o.pos = c; o.pos.xy += q * 2.2 * px / (u.viewport.xy * 0.5) * c.w;
+    o.uv = q * 2.2; o.aa = 1.0 / max(px, 1.0); o.kind = 0; o.hot = 0;
+    o.e = (0.12 + 0.4 * h.y * (0.6 + 0.4 * sin(u.accent.w * (0.5 + h.x) * u.viewport.w + h.z * 20)) + cursorAt(c, u) * 0.6) * u.state.w;
+    return o;
+}
+
+// MARK: чип
+
+struct ChipOut { float4 pos [[position]]; float2 uv; float3 local; float layer [[flat]]; float light; };
+constant int chipLayers = 7;
+
+vertex ChipOut chipVertex(uint vid [[vertex_id]], uint iid [[instance_id]], constant Uniforms &u [[buffer(1)]]) {
+    float2 q = float2(vid & 1 ? 1 : -1, vid & 2 ? 1 : -1) * 1.25;
+    float layer = float(iid) / float(chipLayers - 1);
+    float3 p = u.chip.xyz + float3(q * u.chip.w, mix(-0.075, 0.0, layer));
+    ChipOut o;
+    o.pos = u.viewProj * (u.model * float4(p, 1));
+    o.uv = q; o.local = p; o.layer = layer; o.light = cursorAt(o.pos, u);
+    return o;
+}
+static float box(float2 p, float2 b, float r) { float2 d = abs(p) - b + r; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r; }
+static float seg(float2 p, float2 a, float2 b) { float2 d = b - a; return length(p - a - d * saturate(dot(p - a, d) / dot(d, d))); }
+
+fragment float4 chipFragment(ChipOut i [[stage_in]], constant Uniforms &u [[buffer(1)]]) {
+    float2 p = i.uv;
+    float aa = fwidth(p.x) * 0.9;
+    float body = box(p, float2(0.93), 0.10);
+    float pulse = u.state.y, w = waveAt(u.chip.xyz, u);
+    float k = u.state.w * (1 - 0.5 * u.state.z);
+    // Ножки: только на нижних слоях.
+    float2 ap = abs(p); float m = max(ap.x, ap.y), s = min(ap.x, ap.y);
+    float pin = max(abs(fract(s / 0.2151 + 0.5) - 0.5) * 0.2151 - 0.042, max(m - 1.10, s - 0.90));
+    bool top = i.layer > 0.99;
+    float a = 1 - smoothstep(-aa, aa, body);
+    float3 c = 0;
+    if (!top) {
+        float pa = (i.layer < 0.4) ? 1 - smoothstep(-aa, aa, pin) : 0;
+        c = mix(u.accent.rgb * (0.55 + pulse + w) * k, float3(0.006) + u.accent.rgb * 0.05 * k, a);
+        a = max(a, pa);
+        if (a < 0.5) discard_fragment();
+        return float4(c, 1);
+    }
+    if (a < 0.02) discard_fragment();
+    float sheen = pow(saturate(1 - length(p - float2(-0.7, 0.9)) * 0.55), 2.0);
+    c = float3(0.0055, 0.0055, 0.007) + sheen * 0.018 + u.accent.rgb * 0.01;
+    float edge = abs(body + 0.035);
+    float inner = abs(box(p, float2(0.60), 0.07));
+    float e = (1 - smoothstep(0.012, 0.012 + aa * 1.5, edge)) * 1.15 + exp(-edge * 16) * 0.20;
+    e += (1 - smoothstep(0.006, 0.006 + aa * 1.5, inner)) * 0.45;
+    // Знак: ромб с ядром и четыре засечки.
+    float2 rp = float2(p.x + p.y, p.y - p.x) * 0.70711;
+    float g = abs(box(rp, float2(0.215), 0.045)) - 0.019;
+    g = min(g, length(p) - 0.075);
+    float2 tick = float2(min(ap.x, ap.y), max(ap.x, ap.y));
+    g = min(g, seg(tick, float2(0, 0.39), float2(0, 0.46)) - 0.017);
+    float mark = 1 - smoothstep(-aa, aa, g);
+    float gl = exp(-max(g, 0.0) * 11) * 0.28;
+    float boost = 1 + i.light * 0.8 + pulse * 2.4 + w * 2.0;
+    c += u.accent.rgb * (e + mark * 1.9 + gl) * boost * k;
+    c += float3(1) * mark * (0.10 + pulse * 0.5 + w * 0.4) * k;
+    return float4(c, 1);
+}
+
+// MARK: свечение и вывод
+
+struct FSOut { float4 pos [[position]]; float2 uv; };
+vertex FSOut fullscreenVertex(uint id [[vertex_id]]) {
+    float2 p = float2((id << 1) & 2, id & 2);
+    return { float4(p * 2 - 1, 0, 1), float2(p.x, 1 - p.y) };
+}
+constexpr sampler lin(filter::linear, address::clamp_to_edge);
+
+fragment float4 downFragment(FSOut i [[stage_in]], texture2d<float> t [[texture(0)]]) {
+    float2 h = 0.5 / float2(t.get_width(), t.get_height());
+    float4 s = t.sample(lin, i.uv) * 4;
+    s += t.sample(lin, i.uv + h * float2(-2, -2)) + t.sample(lin, i.uv + h * float2(2, -2));
+    s += t.sample(lin, i.uv + h * float2(-2, 2)) + t.sample(lin, i.uv + h * float2(2, 2));
+    return s / 8;
+}
+fragment float4 upFragment(FSOut i [[stage_in]], texture2d<float> t [[texture(0)]]) {
+    float2 h = 1.0 / float2(t.get_width(), t.get_height());
+    float4 s = 0;
+    s += t.sample(lin, i.uv + h * float2(-1, 0)) + t.sample(lin, i.uv + h * float2(1, 0));
+    s += t.sample(lin, i.uv + h * float2(0, -1)) + t.sample(lin, i.uv + h * float2(0, 1));
+    s = s * 2 + t.sample(lin, i.uv + h * float2(-1, -1)) + t.sample(lin, i.uv + h * float2(1, -1))
+              + t.sample(lin, i.uv + h * float2(-1, 1)) + t.sample(lin, i.uv + h * float2(1, 1)) + t.sample(lin, i.uv) * 4;
+    return s / 16;
+}
+struct CompositeParams { float4 background; float4 bloom; };
+fragment float4 compositeFragment(FSOut i [[stage_in]], texture2d<float> scene [[texture(0)]], texture2d<float> bloom [[texture(1)]],
+                                  constant CompositeParams &p [[buffer(0)]], constant Uniforms &u [[buffer(1)]]) {
+    float3 c = scene.sample(lin, i.uv).rgb + bloom.sample(lin, i.uv).rgb * p.bloom.x;
+    float2 q = (float2(i.uv.x, 1 - i.uv.y) - 0.5 - u.place.xy * 0.5) * float2(u.cursor.w, 1) / u.place.z;
+    c += u.accent.rgb * 0.020 * exp(-dot(q, q) * 5.0) * u.state.w;
+    // Яркость сжимаем с сохранением оттенка, избыток уводим в белый.
+    float m = max(c.r, max(c.g, c.b));
+    float k = pow(1 - exp(-m * 1.5), 1.12);
+    c = m > 1e-5 ? c / m * k : c;
+    c = mix(c, float3(k), smoothstep(1.3, 7.0, m) * 0.55);
+    c += p.background.rgb * (1 - k);
+    c += (hash(i.pos.xy) - 0.5) / 255.0 * 0.6 * max(sqrt(k), 0.15);
+    return float4(c, 1);
+}
