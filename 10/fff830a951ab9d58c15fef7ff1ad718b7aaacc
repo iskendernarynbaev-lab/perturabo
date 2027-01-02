@@ -1,0 +1,240 @@
+perturabo-backend/.claude/settings.json
+  s_734a3501335fd3::t_0bd7ead94ba567 1-9
+perturabo-backend/internal/rpc/server_test.go
+  s_734a3501335fd3::t_6b318fcc50e626 1-107,109-113,115-132,134,136-191,193-195,197-447
+  s_734a3501335fd3::t_83cc37e885841e 108,114,133,135,192,196
+perturabo-backend/internal/contract/contract_test.go
+  s_734a3501335fd3::t_ed9dc853a75044 1-107,110-117
+  s_734a3501335fd3::t_393c1e32db068e 109
+  s_734a3501335fd3::t_be6aff74c73bd0 108
+perturabo-backend/testdata/contract/agent-version.json
+  s_734a3501335fd3::t_0561ca73f84aed 1-7,9-26,28-33
+  s_734a3501335fd3::t_ed9dc853a75044 8,27
+perturabo-backend/.claude/skills/ohmygo/references/project-templates.md
+  s_734a3501335fd3::t_0bd7ead94ba567 1-136
+perturabo-backend/.claude/skills/ohmygo/LICENSE
+  s_734a3501335fd3::t_0bd7ead94ba567 1-22
+perturabo-backend/internal/agents/catalog.go
+  s_734a3501335fd3::t_393c1e32db068e 1-92
+perturabo-backend/internal/api/screens_test.go
+  s_734a3501335fd3::t_393c1e32db068e 1-128
+perturabo-backend/internal/contract/event.go
+  s_734a3501335fd3::t_be6aff74c73bd0 1-22
+perturabo-backend/internal/api/session.go
+  s_734a3501335fd3::t_2594443158f239 1-2,6,10-25,29-54
+  s_734a3501335fd3::t_0561ca73f84aed 3-5,7-9,26-28
+perturabo-backend/internal/contract/agent.go
+  s_734a3501335fd3::t_37823592de1fa2 12-21
+  s_734a3501335fd3::t_0561ca73f84aed 1-11,22-187
+.gitignore
+  s_734a3501335fd3::t_3243b416ffb72f 4
+perturabo-backend/cmd/harness/main_test.go
+  s_734a3501335fd3::t_c1170491416a8a 56-69,78-95
+  s_734a3501335fd3::t_6b318fcc50e626 207-208,210,213-214,273-294,300
+  s_734a3501335fd3::t_ff989b0357f043 295-299
+  s_734a3501335fd3::t_16baa63fa0d708 154-155,194-202,204-205,302-303,306-308,311,314
+  s_734a3501335fd3::t_1ae6276cf4a217 312-313
+  s_734a3501335fd3::t_51a6ef74da22de 7,206,215,218-267,270,301
+  s_734a3501335fd3::t_8188688ff8204c 12,18-19,26-28,39-42,45-46,48-54,96-103,105-108,117-119,124-143,156-157,162,170-172,174-177,181,186,188-190,209,211-212,216-217,268-269,271-272,304-305,309-310,317,319-323,327,329-349
+  s_734a3501335fd3::t_b62d709d30e188 114,203,315-316,318,324
+  s_734a3501335fd3::t_545af8acbb6730 1-6,8-11,13-17,20-25,29-38,43-44,47,55,104,109-113,115-116,120-123,144-153,158-161,163-169,173,178-180,182-185,187,191-193,325-326,328,350-351
+  s_734a3501335fd3::t_be6aff74c73bd0 70-77
+perturabo-backend/testdata/contract/catalog.json
+  s_734a3501335fd3::t_393c1e32db068e 1-27
+perturabo-backend/testdata/contract/connections.json
+  s_734a3501335fd3::t_393c1e32db068e 1-23
+perturabo-backend/.gitignore
+  s_734a3501335fd3::t_0bd7ead94ba567 1-12,14-34
+  s_734a3501335fd3::t_2724e92071f27f 13
+perturabo-backend/testdata/contract/statistics.json
+  s_734a3501335fd3::t_393c1e32db068e 1-36
+perturabo-backend/testdata/contract/draft-minimal.json
+  s_734a3501335fd3::t_0561ca73f84aed 1-18
+perturabo-backend/internal/contract/problem.go
+  s_734a3501335fd3::t_393c1e32db068e 17,28-29
+  s_734a3501335fd3::t_37823592de1fa2 16,18-19,22-27
+  s_734a3501335fd3::t_1ae6276cf4a217 21
+  s_734a3501335fd3::t_55fd5e3b29ce1d 20
+  s_734a3501335fd3::t_0561ca73f84aed 1-15,30-48
+perturabo-backend/cmd/harness/main.go
+  s_734a3501335fd3::t_545af8acbb6730 1-8,12-15,17,24-25,42,44-46,48-49,52,73-77,93,104,124
+  s_734a3501335fd3::t_8188688ff8204c 9-11,16,19-20,22,26-30,39-41,43,47,53-58,60-65,78-83,90-91,94-97,100-102,116-123
+  s_734a3501335fd3::t_d396e82afc4751 18,21,50-51,92,103
+  s_734a3501335fd3::t_37823592de1fa2 114
+  s_734a3501335fd3::t_51a6ef74da22de 23,31-38,59,66-72,84-89,98-99,105-113,115
+perturabo-backend/internal/contract/draft.go
+  s_734a3501335fd3::t_0561ca73f84aed 1-34
+perturabo-backend/testdata/contract/draft.json
+  s_734a3501335fd3::t_0561ca73f84aed 1-5,7-24,26-34
+  s_734a3501335fd3::t_ed9dc853a75044 6,25
+perturabo-backend/internal/store/migrations/0002_drafts.sql
+  s_734a3501335fd3::t_1ae6276cf4a217 1-7
+perturabo-backend/.claude/skills/ohmygo/UPSTREAM.md
+  s_734a3501335fd3::t_0bd7ead94ba567 1-4
+perturabo-backend/.claude/skills/ohmygo/assets/golangci.yml
+  s_734a3501335fd3::t_0bd7ead94ba567 1-121
+perturabo-backend/testdata/contract/templates.json
+  s_734a3501335fd3::t_393c1e32db068e 1-79
+perturabo-backend/internal/store/migrate.go
+  s_734a3501335fd3::t_1bb4d76d9bd488 1-88
+perturabo-backend/testdata/contract/events.json
+  s_734a3501335fd3::t_be6aff74c73bd0 1-28
+perturabo-backend/.env.mcp.example
+  s_734a3501335fd3::t_0bd7ead94ba567 1-5
+perturabo-backend/internal/api/session_test.go
+  s_734a3501335fd3::t_be6aff74c73bd0 20-21,48,64,66-72
+  s_734a3501335fd3::t_2594443158f239 1-3,5,7-11,13-14,25,132,145-146
+  s_734a3501335fd3::t_8188688ff8204c 4,6,15-19,22-24,31-32,35-43,47,49-52,60-63,65,73-75,77-81,83-103,105-131,133-144
+  s_734a3501335fd3::t_0561ca73f84aed 82,104
+  s_734a3501335fd3::t_37823592de1fa2 12,26-30,33-34,44-46,53-59,76
+perturabo-backend/internal/contract/examples_test.go
+  s_734a3501335fd3::t_ed9dc853a75044 1-13,15-21,28-82,91,102-128,146-157,159-174
+  s_734a3501335fd3::t_393c1e32db068e 22-26,83-90,92-101,158
+  s_734a3501335fd3::t_be6aff74c73bd0 27
+  s_734a3501335fd3::t_bbdac434675d18 14
+  s_734a3501335fd3::t_37823592de1fa2 129-145
+perturabo-backend/.claude/skills/ohmygo/references/fast-iteration.md
+  s_734a3501335fd3::t_0bd7ead94ba567 1-95
+perturabo-backend/internal/rpc/notify_test.go
+  s_734a3501335fd3::t_be6aff74c73bd0 1-53
+perturabo-backend/.claude/skills/ohmygo/references/module-stack.md
+  s_734a3501335fd3::t_0bd7ead94ba567 1-30
+perturabo-backend/internal/agents/drafts.go
+  s_734a3501335fd3::t_1ae6276cf4a217 1-16,18-21,23,25,27,29-81
+  s_734a3501335fd3::t_be6aff74c73bd0 17,22,24,26,28
+perturabo-backend/internal/api/api.go
+  s_734a3501335fd3::t_393c1e32db068e 45-55
+  s_734a3501335fd3::t_1ae6276cf4a217 43-44
+  s_734a3501335fd3::t_37823592de1fa2 10,13,25,31,35-40
+  s_734a3501335fd3::t_0561ca73f84aed 7,11,19,33,61,63,66-77
+  s_734a3501335fd3::t_2594443158f239 1-6,8-9,12,14-18,20-24,26-28,34,56-60,62,64-65,78-95
+  s_734a3501335fd3::t_be6aff74c73bd0 29-30,32
+  s_734a3501335fd3::t_55fd5e3b29ce1d 41-42
+perturabo-backend/internal/rpc/message.go
+  s_734a3501335fd3::t_d396e82afc4751 1-44,51-118
+  s_734a3501335fd3::t_be6aff74c73bd0 45-50
+perturabo-backend/.claude/skills/ohmygo/agents/openai.yaml
+  s_734a3501335fd3::t_0bd7ead94ba567 1-4
+perturabo-backend/internal/rpc/message_test.go
+  s_734a3501335fd3::t_6b318fcc50e626 1-96
+perturabo-backend/internal/api/agents.go
+  s_734a3501335fd3::t_37823592de1fa2 1-50
+  s_734a3501335fd3::t_55fd5e3b29ce1d 51-61
+  s_734a3501335fd3::t_1ae6276cf4a217 62-74
+perturabo-backend/.claude/skills/ohmygo/assets/ci.yml
+  s_734a3501335fd3::t_0bd7ead94ba567 1-52
+perturabo-backend/.mcp.json
+  s_734a3501335fd3::t_0bd7ead94ba567 1-3
+perturabo-backend/internal/store/store_test.go
+  s_734a3501335fd3::t_1ae6276cf4a217 75
+  s_734a3501335fd3::t_51a6ef74da22de 1-74,76-364
+perturabo-backend/internal/agents/agents.go
+  s_734a3501335fd3::t_37823592de1fa2 1-4,6-11,13-20,26-27,33,36,46,48,50-64,66-75,77-88,90,92-99,103-107,109-110,112-114,122,125-128,131,133-134,140-142,156,164-165,171,173-174,179-190,208-225,227,239-242,245,247,255,257
+  s_734a3501335fd3::t_55fd5e3b29ce1d 5,100-101,191-193,195-197,199-201,203-204,206
+  s_734a3501335fd3::t_be6aff74c73bd0 12,21-25,28-32,108,111,115,119,121,123-124,132,135,138-139,143-155,157-163,166-170,172,175-178,194,198,202,205,207,228,230,234,237,243,246,249,252,254,256
+  s_734a3501335fd3::t_1ae6276cf4a217 34-35,37-45,47,49,65,76,89,91,102,116-118,120,129-130,136-137,226,229,231-233,235-236,238,244,248,250-251,253
+perturabo-backend/internal/agents/events_test.go
+  s_734a3501335fd3::t_be6aff74c73bd0 1-157
+perturabo-backend/.mcp.example.json
+  s_734a3501335fd3::t_0bd7ead94ba567 1-19
+perturabo-backend/internal/agents/versions.go
+  s_734a3501335fd3::t_55fd5e3b29ce1d 1-13,15-44,46-47,49-52,54-55,57-59,61-63,65,68-69
+  s_734a3501335fd3::t_be6aff74c73bd0 45,48,53,56,60,64,66-67
+  s_734a3501335fd3::t_1ae6276cf4a217 14
+perturabo-backend/.claude/skills/ohmygo/assets/justfile
+  s_734a3501335fd3::t_0bd7ead94ba567 1-41
+perturabo-backend/internal/store/store.go
+  s_734a3501335fd3::t_1bb4d76d9bd488 1-131
+perturabo-backend/internal/api/agents_test.go
+  s_734a3501335fd3::t_c1170491416a8a 1-54,67-83,85-91
+  s_734a3501335fd3::t_1ae6276cf4a217 92-107
+  s_734a3501335fd3::t_55fd5e3b29ce1d 55-66,84
+perturabo-backend/.claude/skills/ohmygo/assets/gitignore
+  s_734a3501335fd3::t_0bd7ead94ba567 1-27
+perturabo-backend/CLAUDE.md
+  s_734a3501335fd3::t_2724e92071f27f 54-68
+  s_734a3501335fd3::t_bbdac434675d18 21
+  s_734a3501335fd3::t_9b6cb73f65cc88 80
+  s_734a3501335fd3::t_0bd7ead94ba567 1-4,6-19,23-37,39-53,69-79,81-87
+  s_734a3501335fd3::t_59b3710dc9c345 5
+  s_734a3501335fd3::t_47df7fb81e118f 20,22,38
+perturabo-backend/internal/store/migrations/0001_agents.sql
+  s_734a3501335fd3::t_1bb4d76d9bd488 1-17
+perturabo-backend/internal/agents/drafts_test.go
+  s_734a3501335fd3::t_1ae6276cf4a217 1-156
+perturabo-backend/testdata/contract/agent-minimal.json
+  s_734a3501335fd3::t_0561ca73f84aed 1-13
+perturabo-backend/internal/agents/catalog_test.go
+  s_734a3501335fd3::t_393c1e32db068e 1-88
+perturabo-backend/testdata/contract/overview.json
+  s_734a3501335fd3::t_393c1e32db068e 1-6
+perturabo-backend/internal/api/screens.go
+  s_734a3501335fd3::t_393c1e32db068e 1-84
+perturabo-backend/.claude/skills/ohmygo/references/build-and-cache.md
+  s_734a3501335fd3::t_0bd7ead94ba567 1-86
+perturabo-backend/testdata/contract/agent.json
+  s_734a3501335fd3::t_0561ca73f84aed 1-4,6-23,25-29
+  s_734a3501335fd3::t_ed9dc853a75044 5,24
+perturabo-backend/.claude/skills/ohmygo/references/idiomatic-and-lints.md
+  s_734a3501335fd3::t_0bd7ead94ba567 1-97
+perturabo-backend/internal/agents/versions_test.go
+  s_734a3501335fd3::t_55fd5e3b29ce1d 1-206
+perturabo-backend/internal/agents/check.go
+  s_734a3501335fd3::t_37823592de1fa2 1-33,38-43,47-76,79-86,97
+  s_734a3501335fd3::t_393c1e32db068e 34-37,44-46,77-78,87-96
+perturabo-backend/.claude/skills/ohmygo/references/agent-pitfalls.md
+  s_734a3501335fd3::t_0bd7ead94ba567 1-297
+perturabo-backend/internal/store/lock.go
+  s_734a3501335fd3::t_1bb4d76d9bd488 1-32
+perturabo-backend/internal/logfile/logfile_test.go
+  s_734a3501335fd3::t_2594443158f239 1-168
+perturabo-backend/go.mod
+  s_734a3501335fd3::t_1bb4d76d9bd488 4-17
+  s_734a3501335fd3::t_545af8acbb6730 1-2
+  s_734a3501335fd3::t_2d5f4f799ca225 3
+perturabo-backend/internal/agents/agents_test.go
+  s_734a3501335fd3::t_55fd5e3b29ce1d 245,259,295
+  s_734a3501335fd3::t_be6aff74c73bd0 33
+  s_734a3501335fd3::t_09a05a47815b0d 104,110,205-206
+  s_734a3501335fd3::t_c1170491416a8a 1-32,34-103,105-109,111-190,193-204,207-244,246-258,260-294,296-366
+  s_734a3501335fd3::t_393c1e32db068e 191-192
+perturabo-backend/.claude/skills/ohmygo/SKILL.md
+  s_734a3501335fd3::t_0bd7ead94ba567 1-64
+perturabo-backend/internal/contract/screens.go
+  s_734a3501335fd3::t_393c1e32db068e 1-64
+perturabo-backend/internal/contract/value.go
+  s_734a3501335fd3::t_0561ca73f84aed 1-3,5-121
+  s_734a3501335fd3::t_bbdac434675d18 4
+perturabo-backend/testdata/contract/problems.json
+  s_734a3501335fd3::t_0561ca73f84aed 1-6
+perturabo-backend/internal/api/events_test.go
+  s_734a3501335fd3::t_be6aff74c73bd0 1-25
+perturabo-backend/.env.example
+  s_734a3501335fd3::t_0bd7ead94ba567 1-14
+perturabo-backend/internal/rpc/server.go
+  s_734a3501335fd3::t_998a0b18b4b736 3,5
+  s_734a3501335fd3::t_d396e82afc4751 1-2,4,6-256,262-289
+  s_734a3501335fd3::t_be6aff74c73bd0 257-261
+perturabo-backend/internal/logfile/logfile.go
+  s_734a3501335fd3::t_2594443158f239 1-106
+perturabo-backend/.claude/skills/ohmygo/references/porting-to-go.md
+  s_734a3501335fd3::t_0bd7ead94ba567 1-127
+perturabo-backend/go.sum
+  s_734a3501335fd3::t_3158c476f1eb42 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "10fff830a951ab9d58c15fef7ff1ad718b7aaacc",
+  "prompts": {},
+  "sessions": {
+    "s_734a3501335fd3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c79dfdf2-b8d9-4cd3-a3ca-3113296564c5",
+        "model": "unknown"
+      },
+      "human_author": "iskendernarynbaev-lab <iskender.narynbaev@gmail.com>"
+    }
+  }
+}
