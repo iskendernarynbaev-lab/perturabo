@@ -4,6 +4,8 @@
 !.env.example
 !.env.mcp.example
 secrets/
+# The package that hides keys in the log. It holds code only.
+!/internal/secrets/
 *.pem
 *.key
 *.p12
