@@ -1,0 +1,25 @@
+perturabo-backend/.gitignore
+  s_734a3501335fd3::t_11636385ba42c0 7-8
+perturabo-backend/CLAUDE.md
+  s_734a3501335fd3::t_11636385ba42c0 78
+perturabo-backend/internal/secrets/redact.go
+  s_734a3501335fd3::t_304a90f1e60fe2 1-85
+perturabo-backend/internal/secrets/redact_test.go
+  s_734a3501335fd3::t_d0a4cac1295f71 1-101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "be8a96a97bd74f20b926ef654acbc971c091db2e",
+  "prompts": {},
+  "sessions": {
+    "s_734a3501335fd3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c79dfdf2-b8d9-4cd3-a3ca-3113296564c5",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "iskendernarynbaev-lab <iskender.narynbaev@gmail.com>"
+    }
+  }
+}
