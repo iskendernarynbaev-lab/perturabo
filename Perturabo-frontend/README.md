@@ -18,6 +18,7 @@ Or open `AgentBuilder.xcodeproj` in Xcode. The project is generated from `projec
 - `AgentBuilder/Brain/`: brain rendering and states. Motion constants live in `BrainRenderer.Tuning`.
 - `AgentBuilder/Resources/BrainShaders.msl`: shaders, compiled when the app starts.
 - `Tools/generate-brain.sh`: rebuilds the shape and the traces (`brain.bin`).
+- `Tools/generate-icon.sh`: redraws the app icon from `DesignSystem/LogoMark.swift`. The same mark is used in the top bar and the menu bar.
 - Measuring load (Debug): `-measure YES` keeps the window on top and writes frames per second to stderr.
 - Rendering a frame to PNG without a window (Debug): see the options in `BrainSnapshot.swift`.
 
