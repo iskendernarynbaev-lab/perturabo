@@ -73,8 +73,8 @@ struct MenuBarIcon: View {
     private static let logo: NSImage = {
         let image = NSImage(size: NSSize(width: 18, height: 18), flipped: true) { rect in
             guard let context = NSGraphicsContext.current?.cgContext else { return false }
-            context.addPath(LogoMark().path(in: rect.insetBy(dx: 1, dy: 1)).cgPath)
-            context.setLineWidth(1.5)
+            context.addPath(LogoMark().path(in: rect).cgPath)
+            context.setLineWidth(1.3)
             context.setLineCap(.round)
             context.setLineJoin(.round)
             context.strokePath()

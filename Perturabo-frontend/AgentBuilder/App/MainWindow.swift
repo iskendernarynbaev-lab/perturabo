@@ -160,9 +160,9 @@ private struct TopBar: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            LogoMark().stroke(Color(accent.brainAccent), style: .init(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
-                .frame(width: 20, height: 20)
-                .padding(.trailing, 12)
+            LogoMark().stroke(Color(accent.brainAccent), style: .init(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+                .frame(width: 24, height: 24)
+                .padding(.trailing, 8)
                 .accessibilityLabel("AgentBuilder")
             ForEach(AppSection.tabs) { tab in
                 TabButton(title: tab.title, isSelected: model.section == tab) { model.go(tab) }
@@ -188,25 +188,6 @@ private struct TopBar: View {
         .padding(.bottom, 8)
         .frame(height: Metrics.topBarHeight)
         .overlay(alignment: .bottom) { Rectangle().fill(.white.opacity(0.06)).frame(height: 1) }
-    }
-}
-
-/// Простой знак из дорожек: тот же ромб с засечками, что на чипе.
-struct LogoMark: Shape {
-    func path(in rect: CGRect) -> Path {
-        let c = CGPoint(x: rect.midX, y: rect.midY), r = min(rect.width, rect.height) / 2, d = r * 0.58
-        var p = Path()
-        p.move(to: CGPoint(x: c.x, y: c.y - d))
-        p.addLine(to: CGPoint(x: c.x + d, y: c.y))
-        p.addLine(to: CGPoint(x: c.x, y: c.y + d))
-        p.addLine(to: CGPoint(x: c.x - d, y: c.y))
-        p.closeSubpath()
-        for (x, y) in [(0.0, -1.0), (1, 0), (0, 1), (-1, 0)] {
-            p.move(to: CGPoint(x: c.x + x * r * 0.82, y: c.y + y * r * 0.82))
-            p.addLine(to: CGPoint(x: c.x + x * r, y: c.y + y * r))
-        }
-        p.addEllipse(in: CGRect(x: c.x - 1, y: c.y - 1, width: 2, height: 2))
-        return p
     }
 }
 
