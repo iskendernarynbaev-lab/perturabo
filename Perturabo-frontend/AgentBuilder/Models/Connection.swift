@@ -1,14 +1,14 @@
 import Foundation
 
-enum ConnectionService: String, Sendable, CaseIterable {
+enum ConnectionService: String, Sendable, CaseIterable, Codable {
     case jira, telegram, model
 }
 
-enum ConnectionState: String, Sendable {
+enum ConnectionState: String, Sendable, Decodable {
     case notConnected, checking, connected, needsNewToken
 }
 
-struct Connection: Identifiable, Hashable, Sendable {
+struct Connection: Identifiable, Hashable, Sendable, Decodable {
     let id: String
     let service: ConnectionService
     var name: String

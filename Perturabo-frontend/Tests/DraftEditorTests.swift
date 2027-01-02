@@ -20,6 +20,17 @@ final class DraftEditorTests: XCTestCase {
         return (b, e)
     }
 
+    /// Без сценария сводка Jira превратилась бы в обычного агента.
+    func testRecipeSurvivesCopying() async throws {
+        let b = MockBackend(scenario: .normal, pace: 0.005)
+        var template = MockData.jiraAgent(now: .now)
+        template.recipe = "jira_digest"
+        XCTAssertEqual(DraftEditor(backend: b, template: template).draft.agent.recipe, "jira_digest")
+        try await b.save(template)
+        let copy = try await b.duplicateAgent(id: template.id)
+        XCTAssertEqual(copy.recipe, "jira_digest")
+    }
+
     func testEmptyTaskCannotBuild() {
         let (_, e) = make()
         e.taskText = "  \n"

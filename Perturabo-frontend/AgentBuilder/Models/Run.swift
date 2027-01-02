@@ -57,8 +57,8 @@ struct Overview: Hashable, Sendable {
     var canPause = false
 }
 
-struct Statistics: Hashable, Sendable {
-    struct Day: Identifiable, Hashable, Sendable {
+struct Statistics: Hashable, Sendable, Decodable {
+    struct Day: Identifiable, Hashable, Sendable, Decodable {
         let date: Date
         var runs: Int
         var id: Date { date }

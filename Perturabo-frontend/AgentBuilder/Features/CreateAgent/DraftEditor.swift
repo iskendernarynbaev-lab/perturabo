@@ -78,6 +78,7 @@ final class DraftEditor {
         agent.trigger = template.trigger
         agent.limits = limits
         agent.memory = template.memory
+        agent.recipe = template.recipe
         draft = AgentDraft(agent: agent)
         taskText = agent.task
         showAll()
