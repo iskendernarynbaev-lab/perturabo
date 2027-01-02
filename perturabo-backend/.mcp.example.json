@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "example-local": {
+      "type": "stdio",
+      "command": "/path/to/server",
+      "args": [],
+      "env": {
+        "EXAMPLE_TOKEN": "${MCP_EXAMPLE_TOKEN}"
+      }
+    },
+    "example-remote": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCP_EXAMPLE_TOKEN}"
+      }
+    }
+  }
+}

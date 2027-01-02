@@ -1,0 +1,23 @@
+[
+  {
+    "id": "jira",
+    "service": "jira",
+    "name": "mycompany.atlassian.net",
+    "state": "needsNewToken",
+    "tokenExpiresAt": "2027-07-20T18:00:00.000Z",
+    "account": "me@example.com"
+  },
+  {
+    "id": "telegram",
+    "service": "telegram",
+    "name": "My chat",
+    "state": "connected",
+    "account": "my_digest_bot"
+  },
+  {
+    "id": "model",
+    "service": "model",
+    "name": "",
+    "state": "notConnected"
+  }
+]

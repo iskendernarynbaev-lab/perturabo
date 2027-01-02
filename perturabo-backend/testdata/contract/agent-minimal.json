@@ -1,0 +1,13 @@
+{
+  "id": "blank",
+  "name": "",
+  "task": "",
+  "instructions": "",
+  "tools": [],
+  "trigger": {"kind": "chat"},
+  "limits": {"maxSteps": 1, "maxMinutes": 120, "maxCost": "0.01"},
+  "memory": false,
+  "state": "draft",
+  "version": 0,
+  "updatedAt": "2027-01-04T03:00:00.000Z"
+}

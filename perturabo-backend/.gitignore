@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.mcp.example
+secrets/
+*.pem
+*.key
+*.p12
+
+# Private notes and settings
+CLAUDE.local.md
+tasks/
+.claude/settings.local.json
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+*.log
+logs/
+
+# Build and test output
+/bin/
+/dist/
+/tmp/
+*.test
+*.prof
+coverage.*
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

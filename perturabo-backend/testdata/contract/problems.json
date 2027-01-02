@@ -1,0 +1,6 @@
+[
+  {"code": "hello_required", "params": {}},
+  {"code": "protocol_mismatch", "params": {"app": "2", "harness": "1"}},
+  {"code": "offline", "params": {}, "action": {"kind": "retry"}},
+  {"code": "token_expired", "params": {}, "action": {"kind": "reconnect", "service": "jira"}}
+]
