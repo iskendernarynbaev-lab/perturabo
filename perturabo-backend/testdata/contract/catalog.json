@@ -1,0 +1,27 @@
+{
+  "tools": [
+    {
+      "name": "jira.search",
+      "title": "Jira",
+      "permission": "auto",
+      "service": "jira",
+      "parameters": {
+        "jql": "assignee = currentUser() AND statusCategory != Done"
+      }
+    },
+    {
+      "name": "telegram.send",
+      "title": "Telegram",
+      "permission": "ask",
+      "service": "telegram",
+      "parameters": {
+        "chat": "selected"
+      }
+    }
+  ],
+  "models": [
+    "claude-opus-5-6",
+    "claude-sonnet-5-6",
+    "claude-haiku-5-5"
+  ]
+}

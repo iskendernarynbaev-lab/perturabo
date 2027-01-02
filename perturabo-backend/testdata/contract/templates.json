@@ -1,0 +1,79 @@
+[
+  {
+    "id": "jira-telegram",
+    "title": "Jira digest in Telegram",
+    "summary": "Collects your issues and changes at a set time and sends you a digest.",
+    "services": [
+      "jira",
+      "telegram"
+    ],
+    "blank": {
+      "id": "jira-telegram",
+      "name": "Jira digest",
+      "task": "Every morning, send me a Telegram digest of my Jira issues",
+      "instructions": "Take my open issues from Jira, compare them with the last digest, group them by status and send the result to Telegram. Start with one sentence on what needs attention.",
+      "tools": [
+        {
+          "name": "jira.search",
+          "title": "Jira",
+          "permission": "auto",
+          "service": "jira",
+          "parameters": {
+            "jql": "assignee = currentUser() AND statusCategory != Done"
+          }
+        },
+        {
+          "name": "telegram.send",
+          "title": "Telegram",
+          "permission": "auto",
+          "service": "telegram",
+          "parameters": {
+            "chat": "selected"
+          }
+        }
+      ],
+      "trigger": {
+        "kind": "schedule",
+        "schedule": {
+          "times": [
+            "09:00"
+          ],
+          "weekdays": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timeZone": "Asia/Bishkek"
+        }
+      },
+      "limits": {
+        "maxSteps": 30,
+        "maxMinutes": 10,
+        "maxCost": "0.5"
+      },
+      "memory": false,
+      "recipe": "jira_digest",
+      "state": "draft",
+      "version": 0,
+      "updatedAt": "2027-01-04T03:00:00.000Z"
+    }
+  },
+  {
+    "id": "news",
+    "title": "News digest on a topic",
+    "summary": "Follows a topic and sums up what matters.",
+    "services": [
+      "telegram"
+    ]
+  },
+  {
+    "id": "docs",
+    "title": "Answers from my documents",
+    "summary": "Answers questions about the files you choose.",
+    "services": [
+      "model"
+    ]
+  }
+]
