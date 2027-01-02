@@ -60,6 +60,9 @@ final class AppModel {
 
     private(set) var section = AppSection.home
     private(set) var statistics: Statistics?
+    /// Бэкенд не работает: вместо экранов показываем причину.
+    private(set) var failure: BackendError?
+    private(set) var isRestarting = false
     /// Данные для строки меню.
     let overview = Loader<Overview>()
     /// Растёт, когда данные изменились: экраны тихо перечитывают списки.
@@ -276,6 +279,7 @@ final class AppModel {
 
     /// Esc закрывает верхний слой.
     func escape() {
+        if failure != nil { return }
         if connectionEditor != nil { closeConnection() }
         else if isShowingApprovals { isShowingApprovals = false }
         else if let editor { if !editor.dismissTopLayer() { closeEditor() } }
@@ -290,7 +294,8 @@ final class AppModel {
     /// Живёт, пока работает приложение.
     private func listen() async {
         let events = await backend.events()
-        await refreshStatistics()
+        // Отдельно: при сбое первые числа не придут, а узнать о нём нужно сразу.
+        Task { await refreshStatistics() }
         for await event in events { handle(event) }
     }
 
@@ -315,6 +320,12 @@ final class AppModel {
             if run.state == .completed { brain.send(.runCompleted) }
             if run.state == .failed { brain.send(.runFailed) }
         case .stepAdded: return
+        case let .unavailable(error):
+            failure = error
+            return
+        case .restarted:
+            failure = nil
+            dismissError()
         case let .runFinished(run):
             switch run.state {
             case .completed: brain.send(.runCompleted)
@@ -356,7 +367,7 @@ final class AppModel {
         overview.load(epoch: epoch, backend.overview)
         guard let new = try? await backend.statistics() else {
             // Без первых чисел Главная так и осталась бы заглушкой: пробуем ещё раз.
-            if statistics == nil, epoch == self.epoch {
+            if statistics == nil, failure == nil, epoch == self.epoch {
                 try? await Task.sleep(for: .seconds(3))
                 scheduleRefresh()
             }
@@ -366,6 +377,26 @@ final class AppModel {
         statistics = new
         brain.runningAgents = new.running + runningInGroups.values.reduce(0, +)
         brain.needsAnswer = new.waiting > 0
+    }
+
+    // MARK: Бэкенд
+
+    func isSoon(_ feature: Feature) -> Bool { backend.soon.contains(feature) }
+
+    func restartBackend() {
+        guard !isRestarting else { return }
+        isRestarting = true
+        Task {
+            await backend.restart()
+            isRestarting = false
+        }
+    }
+
+    /// Приложение закрывается: дописываем черновики и даём бэкенду закончить.
+    func shutDown() async {
+        closeEditor()
+        for editor in editors.values { await editor.settled() }
+        await backend.stop()
     }
 
     // MARK: Действия

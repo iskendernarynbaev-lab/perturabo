@@ -19,6 +19,26 @@ struct EmptyState: View {
     }
 }
 
+/// Кнопка для части приложения, которой может ещё не быть: тогда на её месте «Скоро».
+struct IfReady<Content: View>: View {
+    let feature: Feature
+    @ViewBuilder var content: Content
+    @Environment(AppModel.self) private var model
+
+    init(_ feature: Feature, @ViewBuilder content: () -> Content) {
+        self.feature = feature
+        self.content = content()
+    }
+
+    var body: some View {
+        if model.isSoon(feature) {
+            Text("Скоро").font(.caption11).secondaryText().frame(height: 28).help("Эта возможность появится позже.")
+        } else {
+            content
+        }
+    }
+}
+
 /// Ошибка с понятным текстом и действием, если оно есть.
 struct ErrorMessage: View {
     let error: BackendError

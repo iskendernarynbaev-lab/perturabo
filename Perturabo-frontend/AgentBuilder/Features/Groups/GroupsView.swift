@@ -5,14 +5,14 @@ struct GroupsView: View {
 
     var body: some View {
         Screen(title: "Группы") {
-            Button("Создать группу") { model.open(.newGroup) }.buttonStyle(.primary)
+            IfReady(.groups) { Button("Создать группу") { model.open(.newGroup) }.buttonStyle(.primary) }
         } content: {
             LoadedContent(loader: model.lists.groups, load: model.backend.groups) {
                 LoadingCards(count: 3, height: 220, minWidth: 300)
             } empty: {
                 EmptyState(icon: "point.3.connected.trianglepath.dotted", title: "Для сложных задач собери группу",
                            message: "Несколько агентов работают вместе и передают друг другу результат.",
-                           actionTitle: "Создать группу") { model.open(.newGroup) }
+                           actionTitle: model.isSoon(.groups) ? nil : "Создать группу") { model.open(.newGroup) }
             } content: { groups in
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: Metrics.cardGap)], spacing: Metrics.cardGap) {
                     ForEach(groups) { GroupCard(group: $0).transition(.opacity) }

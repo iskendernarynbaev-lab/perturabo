@@ -92,12 +92,13 @@ private struct DescribeTaskView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 Text("Что должен делать агент?").font(.screenTitle).accessibilityAddTraits(.isHeader)
-                TaskField(prompt: "Опиши задачу своими словами", text: $editor.taskText, startsFocused: true) { editor.build() }
+                TaskField(prompt: "Опиши задачу своими словами", text: $editor.taskText, startsFocused: true) { if !model.isSoon(.building) { editor.build() } }
                 HStack(spacing: 12) {
                     Button("Собрать черновик") { editor.build() }
                         .buttonStyle(.primary)
-                        .disabled(!editor.canBuild)
+                        .disabled(!editor.canBuild || model.isSoon(.building))
                         .keyboardShortcut(.return, modifiers: .command)
+                    IfReady(.building) {}
                     Spacer()
                     Button("Выбрать шаблон") { model.go(.templates) }.buttonStyle(.quiet)
                     Button("Заполнить вручную") { editor.fillManually() }.buttonStyle(.quiet)

@@ -1,6 +1,6 @@
 import Foundation
 
-struct Agent: Identifiable, Hashable, Sendable {
+struct Agent: Identifiable, Hashable, Sendable, Codable {
     let id: String
     var name: String
     var task: String
@@ -11,6 +11,8 @@ struct Agent: Identifiable, Hashable, Sendable {
     var trigger: AgentTrigger
     var limits: RunLimits
     var memory: Bool
+    /// Готовый сценарий harness, например сводка Jira. nil: обычный агент.
+    var recipe: String?
     var state: AgentState
     var version: Int
     var updatedAt: Date
@@ -18,11 +20,11 @@ struct Agent: Identifiable, Hashable, Sendable {
     var lastRunAt: Date?
 }
 
-enum AgentState: String, Sendable, CaseIterable {
+enum AgentState: String, Sendable, CaseIterable, Codable {
     case draft, idle, running, waitingForAnswer, paused
 }
 
-struct AgentTool: Identifiable, Hashable, Sendable {
+struct AgentTool: Identifiable, Hashable, Sendable, Codable {
     /// Имя для harness, например `jira.search`.
     let name: String
     var title: String
@@ -33,7 +35,7 @@ struct AgentTool: Identifiable, Hashable, Sendable {
     var id: String { name }
 }
 
-enum ToolPermission: String, Sendable, CaseIterable {
+enum ToolPermission: String, Sendable, CaseIterable, Codable {
     case auto, ask, denied
 }
 
@@ -68,7 +70,7 @@ struct AgentSchedule: Hashable, Sendable {
     }
 }
 
-struct RunLimits: Hashable, Sendable, Codable {
+struct RunLimits: Hashable, Sendable {
     static let stepsRange = 1...200
     static let minutesRange = 1...120
     static let costRange = Decimal(string: "0.01")!...100
@@ -84,14 +86,14 @@ struct RunLimits: Hashable, Sendable, Codable {
     }
 }
 
-struct AgentVersion: Identifiable, Hashable, Sendable {
+struct AgentVersion: Identifiable, Hashable, Sendable, Decodable {
     let number: Int
     let date: Date
     let agent: Agent
     var id: Int { number }
 }
 
-struct AgentTemplate: Identifiable, Hashable, Sendable {
+struct AgentTemplate: Identifiable, Hashable, Sendable, Decodable {
     let id: String
     var title: String
     var summary: String

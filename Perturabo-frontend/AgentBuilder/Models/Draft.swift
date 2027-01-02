@@ -1,10 +1,10 @@
 import Foundation
 
-enum AgentField: String, Sendable, CaseIterable {
+enum AgentField: String, Sendable, CaseIterable, Codable {
     case name, instructions, tools, trigger, model, limits
 }
 
-struct AgentDraft: Hashable, Sendable {
+struct AgentDraft: Hashable, Sendable, Codable {
     var agent: Agent
     var guesses: [DraftGuess] = []
     /// Сервисы, без которых агента нельзя запустить.
@@ -13,7 +13,7 @@ struct AgentDraft: Hashable, Sendable {
     var editedByHand: Set<AgentField> = []
 }
 
-struct DraftGuess: Identifiable, Hashable, Sendable {
+struct DraftGuess: Identifiable, Hashable, Sendable, Codable {
     let id: String
     var field: AgentField
     var text: String
@@ -40,7 +40,7 @@ struct DraftEdit: Hashable, Sendable {
     var result: AgentDraft
 }
 
-struct AgentCatalog: Hashable, Sendable {
+struct AgentCatalog: Hashable, Sendable, Decodable {
     var tools: [AgentTool] = []
     var models: [String] = []
 }

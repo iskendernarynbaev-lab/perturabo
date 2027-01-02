@@ -114,12 +114,17 @@ struct TriggerForm: View {
 
 struct NextRunText: View {
     let schedule: AgentSchedule
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         // Обновляется раз в минуту, чтобы не показывать уже прошедшее время.
         TimelineView(.everyMinute) { context in
             if let next = schedule.nextRun(after: max(context.date, .now)) {
-                Text("Следующий запуск: \(Format.nextRun(next, in: schedule.timeZone))").secondaryText()
+                if model.isSoon(.runs) {
+                    Text("Запуск по расписанию появится позже").secondaryText()
+                } else {
+                    Text("Следующий запуск: \(Format.nextRun(next, in: schedule.timeZone))").secondaryText()
+                }
             } else {
                 Label("Выбери хотя бы один день недели", systemImage: Status.failed.icon)
             }

@@ -102,6 +102,13 @@ func inTransaction(ctx context.Context, db *sql.DB, f func(tx *sql.Tx) error) (e
 		return fmt.Errorf("begin: %w", err)
 	}
 	defer func() {
+		// The end of ctx undoes the transaction in the background, and then
+		// the error only says that it is over. The caller needs the reason.
+		if errors.Is(err, sql.ErrTxDone) && ctx.Err() != nil {
+			err = fmt.Errorf("%w: %w", ctx.Err(), err)
+		}
+	}()
+	defer func() {
 		// After a commit, or when ctx has ended, there is nothing left to undo.
 		if undo := tx.Rollback(); undo != nil && !errors.Is(undo, sql.ErrTxDone) {
 			err = errors.Join(err, fmt.Errorf("rollback: %w", undo))

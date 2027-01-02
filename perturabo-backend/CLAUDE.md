@@ -75,6 +75,7 @@ gofmt -l .
 go vet ./...
 go test -race -shuffle=on ./...
 go mod tidy -diff
+git ls-files -oi --exclude-standard -- '*.go'   # must print nothing: no source is hidden by .gitignore
 ```
 
 `-race` needs cgo, so do not set `CGO_ENABLED=0` for tests. Run `golangci-lint run ./...` and `govulncheck ./...` too. An applied migration is never edited: add a new file with the next number. Tests use fake Jira, Telegram and model servers, never real keys.

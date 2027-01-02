@@ -257,6 +257,21 @@ func TestWrite(t *testing.T) {
 	}); !errors.Is(err, context.Canceled) {
 		t.Errorf("Write() = %v, want %v", err, context.Canceled)
 	}
+	// database/sql may undo the transaction on its own before the commit.
+	undone, cancelUndone := context.WithCancel(t.Context())
+	if err := s.Write(undone, func(tx *sql.Tx) error {
+		if err := add(undone, "cancelled early")(tx); err != nil {
+			return err
+		}
+		cancelUndone()
+		for {
+			if _, err := tx.ExecContext(t.Context(), "SELECT 1"); errors.Is(err, sql.ErrTxDone) {
+				return nil
+			}
+		}
+	}); !errors.Is(err, context.Canceled) {
+		t.Errorf("Write() = %v, want %v", err, context.Canceled)
+	}
 	if err := s.Write(ctx, func(*sql.Tx) error { return nil }); !errors.Is(err, context.Canceled) {
 		t.Errorf("Write() = %v, want %v", err, context.Canceled)
 	}

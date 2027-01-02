@@ -30,6 +30,14 @@ targets:
         ENABLE_HARDENED_RUNTIME: NO
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         SWIFT_EMIT_LOC_STRINGS: YES
+    postCompileScripts:
+      - name: Build harness
+        path: Tools/build-harness.sh
+        # Что изменилось, решает сам Go, это быстро.
+        basedOnDependencyAnalysis: false
+        # Без этого Xcode не заметит новый harness и оставит приложению старую подпись.
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Helpers/harness
   # Без запуска приложения: модели, тестовый бэкенд и расчёт цвета собираются прямо в тесты.
   AgentBuilderTests:
     type: bundle.unit-test
@@ -46,6 +54,11 @@ targets:
       - AgentBuilder/Features/Groups/GroupPage.swift
       - AgentBuilder/App/Loader.swift
       - AgentBuilder/Features/Settings/LoginItem.swift
+      - AgentBuilder/Resources/Localizable.xcstrings
+      # Примеры сообщений, общие с тестами harness.
+      - path: ../perturabo-backend/testdata/contract
+        type: folder
+        buildPhase: resources
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES

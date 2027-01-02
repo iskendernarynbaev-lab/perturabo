@@ -1,8 +1,11 @@
 import Foundation
 
 /// Всё, что экраны могут попросить. Экраны знают только этот протокол:
-/// сейчас за ним MockBackend, позже клиент harness.
+/// за ним HarnessBackend, а для отладки и тестов MockBackend.
 protocol AgentBackend: Sendable {
+    /// Чего этот бэкенд пока не умеет. Экраны показывают там «Скоро».
+    var soon: Set<Feature> { get }
+
     // Агенты
     func agents() async throws -> [Agent]
     func agent(id: Agent.ID) async throws -> Agent
@@ -64,9 +67,28 @@ protocol AgentBackend: Sendable {
 
     /// Общий поток событий. У каждого подписчика свой.
     func events() async -> AsyncStream<BackendEvent>
+
+    /// Ещё одна попытка после события `unavailable`.
+    func restart() async
+    /// Приложение закрывается. Дальше просить ничего нельзя.
+    func stop() async
+}
+
+/// Часть приложения, которая может быть ещё не готова.
+enum Feature: CaseIterable, Sendable {
+    /// Сборка черновика по описанию и правка словами.
+    case building
+    /// Запуски, чат, тест и расписание.
+    case runs
+    case groups
+    case connections
 }
 
 extension AgentBackend {
+    var soon: Set<Feature> { [] }
+    func restart() async {}
+    func stop() async {}
+
     @discardableResult func startRun(agentID: Agent.ID) async throws -> Run { try await startRun(agentID: agentID, message: nil) }
 
     /// Ставит на паузу всех, кого можно, и останавливает группы. Ошибка с одним агентом не мешает остальным.
@@ -94,6 +116,10 @@ enum BackendEvent: Sendable {
     case groupChanged(AgentGroup)
     case groupDeleted(AgentGroup.ID)
     case groupRunChanged(GroupRun)
+    /// Бэкенд не работает и сам уже не поднимется.
+    case unavailable(BackendError)
+    /// Бэкенд снова работает. Часть событий могла потеряться: списки стоит перечитать, открытое не трогать.
+    case restarted
     /// Данные сменились целиком, всё нужно загрузить заново.
     case reset
 }

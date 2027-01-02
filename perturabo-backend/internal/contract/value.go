@@ -1,7 +1,7 @@
 // Package contract holds the data that the app and the harness exchange.
 //
 // The app has the same types in Swift. Examples of their JSON live in
-// testdata/contract and are meant for the tests of both sides.
+// testdata/contract, and the tests of both sides read them.
 //
 // Decoding checks only the form: known names, readable numbers and dates.
 // Absent optional fields are left out, and collections are never null.

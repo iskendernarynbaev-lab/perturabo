@@ -3,6 +3,7 @@ import SwiftUI
 /// Тестовый чат: те же шаги, что и в обычном запуске, но без последствий.
 struct TestChatView: View {
     let editor: DraftEditor
+    @Environment(AppModel.self) private var model
     @State private var message = ""
 
     var body: some View {
@@ -13,7 +14,11 @@ struct TestChatView: View {
                 Text("Ничего не отправляется по-настоящему").font(.caption11).secondaryText()
             }
             .padding(.horizontal, 16).frame(height: 44)
-            if editor.turns.isEmpty {
+            if model.isSoon(.runs) {
+                EmptyState(icon: "text.bubble", title: "Скоро", message: "Здесь можно будет проверить агента до сохранения.")
+                    .padding(.horizontal, 24)
+                    .frame(maxHeight: .infinity)
+            } else if editor.turns.isEmpty {
                 EmptyState(icon: "text.bubble", title: "Проверь агента до сохранения",
                            message: editor.phase == .building ? "Чат откроется, когда черновик будет готов." : "Напиши ему что-нибудь и посмотри на каждый шаг.")
                     .padding(.horizontal, 24)
@@ -40,7 +45,7 @@ struct TestChatView: View {
             editor.stopTest()
         }
         .padding(16)
-        .disabled(editor.phase != .editing)
+        .disabled(editor.phase != .editing || model.isSoon(.runs))
     }
 }
 

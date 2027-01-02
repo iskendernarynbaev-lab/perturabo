@@ -49,6 +49,8 @@ final class DraftEditor {
     @ObservationIgnored private var proposing: Task<Void, Never>?
     @ObservationIgnored private var saving: Task<Void, Never>?
     @ObservationIgnored private var isDirty = false
+    /// Черновик точно записан, значит его нужно удалять.
+    @ObservationIgnored private var isStored = false
 
     init(backend: any AgentBackend, saveDelay: Duration = .milliseconds(600)) {
         self.backend = backend
@@ -65,6 +67,7 @@ final class DraftEditor {
         taskText = draft.agent.task
         showAll()
         saveStatus = .saved
+        isStored = true
     }
 
     /// Шаблон сразу открывается заполненным. В список он попадёт после первой правки.
@@ -78,6 +81,7 @@ final class DraftEditor {
         agent.trigger = template.trigger
         agent.limits = limits
         agent.memory = template.memory
+        agent.recipe = template.recipe
         draft = AgentDraft(agent: agent)
         taskText = agent.task
         showAll()
@@ -282,12 +286,20 @@ final class DraftEditor {
     private func touch() {
         guard isDraft else { return }
         isDirty = true
-        saving?.cancel()
+        let previous = stopSaving()
         saving = Task {
+            // Записи идут строго друг за другом: старая не должна лечь поверх новой.
+            await previous?.value
             try? await Task.sleep(for: saveDelay)
             guard !Task.isCancelled else { return }
             await saveNow()
         }
+    }
+
+    /// Отменяет автосохранение. Уже отправленная запись может успеть, поэтому конца задачи нужно дождаться.
+    private func stopSaving() -> Task<Void, Never>? {
+        saving?.cancel()
+        return saving
     }
 
     func saveNow() async {
@@ -296,6 +308,7 @@ final class DraftEditor {
         saveStatus = .saving
         do {
             try await backend.saveDraft(draft)
+            isStored = true
             saveStatus = isDirty ? .saving : .saved
         } catch {
             guard !Task.isCancelled else { isDirty = true; return }
@@ -310,16 +323,23 @@ final class DraftEditor {
         stopTest()
         dismissProposal()
         guard phase == .editing, isDirty || saveStatus == .saving else { return }
-        saving?.cancel()
-        // Отменённое сохранение ещё может дойти до конца, поэтому пишем последнюю версию отдельно.
-        isDirty = true
-        Task { await saveNow() }
+        let previous = stopSaving()
+        saving = Task {
+            await previous?.value
+            // Отменённое сохранение могло записать не последнюю версию.
+            isDirty = true
+            await saveNow()
+        }
     }
+
+    /// Ждёт, пока запишется всё, что уже отправлено на запись.
+    func settled() async { await saving?.value }
 
     /// Черновик становится агентом.
     func finish() async throws {
         guard canSave else { return }
-        saving?.cancel()
+        // Запоздавшее автосохранение снова сделало бы агента черновиком.
+        await stopSaving()?.value
         var agent = draft.agent
         agent.name = agent.name.trimmingCharacters(in: .whitespacesAndNewlines)
         if !isDraft {
@@ -340,10 +360,11 @@ final class DraftEditor {
     }
 
     func discard() async throws {
-        saving?.cancel()
+        // Запоздавшее автосохранение вернуло бы удалённый черновик.
+        await stopSaving()?.value
         isDirty = false
         stopTest()
-        if saveStatus != .untouched { try await backend.deleteAgent(id: draft.agent.id) }
+        if isStored { try await backend.deleteAgent(id: draft.agent.id) }
     }
 
     /// Esc: сначала закрывает то, что открыто поверх черновика.

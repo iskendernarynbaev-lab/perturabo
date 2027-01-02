@@ -117,7 +117,7 @@ actor MockBackend: AgentBackend {
         try await respond()
         let s = data.agents[try index(agent: id)]
         let copy = Agent(id: newID("agent"), name: s.name + t(" (копия)"), task: s.task, instructions: s.instructions, model: s.model,
-                         tools: s.tools, trigger: s.trigger, limits: s.limits, memory: s.memory,
+                         tools: s.tools, trigger: s.trigger, limits: s.limits, memory: s.memory, recipe: s.recipe,
                          state: s.state == .draft ? .draft : .idle, version: 1, updatedAt: .now)
         data.agents.insert(copy, at: 0)
         data.versions[copy.id] = [AgentVersion(number: 1, date: copy.updatedAt, agent: copy)]

@@ -2,9 +2,14 @@ package contract
 
 import (
 	"encoding/json"
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -98,9 +103,43 @@ func TestFullExamplesFillEveryField(t *testing.T) {
 		"tool":       version.Agent.Tools[0],
 		"draft":      draft,
 		"guess":      draft.Guesses[0],
-		"action":     *problems[3].Action,
+		"action":     *problems[len(problems)-1].Action,
 	} {
 		wantFilled(t, name, reflect.ValueOf(v))
+	}
+}
+
+// The app has a text for every example, so every code must have one.
+func TestEveryCodeHasExample(t *testing.T) {
+	file, err := parser.ParseFile(token.NewFileSet(), "problem.go", nil, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var problems []Problem
+	read(t, "problems.json", &problems)
+	codes := 0
+	for _, decl := range file.Decls {
+		group, ok := decl.(*ast.GenDecl)
+		if !ok || group.Tok != token.CONST {
+			continue
+		}
+		for _, spec := range group.Specs {
+			value, ok := spec.(*ast.ValueSpec)
+			if !ok || value.Type != nil { // kinds of actions have a type, codes do not
+				continue
+			}
+			code, err := strconv.Unquote(value.Values[0].(*ast.BasicLit).Value)
+			if err != nil {
+				t.Fatal(err)
+			}
+			codes++
+			if !slices.ContainsFunc(problems, func(p Problem) bool { return p.Code == code }) {
+				t.Errorf("%s has no example in problems.json", code)
+			}
+		}
+	}
+	if codes == 0 {
+		t.Error("no codes found in problem.go")
 	}
 }
 

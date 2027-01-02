@@ -13,7 +13,7 @@ struct ToolRow: View {
             Spacer()
             if !isConnected {
                 Label("Не подключено", systemImage: "exclamationmark.circle").font(.caption11).secondaryText()
-                Button("Подключить", action: connect).buttonStyle(.secondaryCompact)
+                IfReady(.connections) { Button("Подключить", action: connect).buttonStyle(.secondaryCompact) }
             }
             Picker("Права: \(tool.title)", selection: $tool.permission) {
                 ForEach(ToolPermission.allCases, id: \.self) { Text($0.title).tag($0) }

@@ -32,8 +32,13 @@ struct MainWindow: View {
                 ConnectionOverlay(editor: connection) { model.closeConnection() }.id(connection.id).transition(.opacity)
             }
         }
+        .disabled(model.failure != nil)
+        .accessibilityHidden(model.failure != nil)
+        // Открытый черновик остаётся под этим экраном и никуда не пропадает.
+        .overlay { if let failure = model.failure { FailureScreen(failure: failure).transition(.opacity) } }
+        .animation(.easeOut(duration: 0.2), value: model.failure)
         .overlay(alignment: .bottom) {
-            if let error = model.actionError {
+            if let error = model.actionError, model.failure == nil {
                 HStack(spacing: 8) {
                     ErrorMessage(error: error) { model.retryFailedAction() }
                     Button { model.dismissError() } label: { Image(systemName: "xmark") }
@@ -107,6 +112,36 @@ struct MainWindow: View {
     }
 }
 
+/// Бэкенд не поднялся: без него показывать нечего.
+private struct FailureScreen: View {
+    let failure: BackendError
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: Status.failed.icon).font(.system(size: 32)).secondaryText().accessibilityHidden(true)
+            Text("Не удалось запустить").font(.screenTitle).accessibilityAddTraits(.isHeader)
+            Text(verbatim: failure.message).secondaryText()
+            HStack(spacing: 12) {
+                if model.isRestarting {
+                    ProgressView().controlSize(.small)
+                    Text("Запускаю…").secondaryText()
+                } else if failure.action == .retry {
+                    Button("Повторить") { model.restartBackend() }.buttonStyle(.primary)
+                }
+            }
+            .frame(height: 36)
+            .padding(.top, 8)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: 480)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.background)
+        .contentShape(.rect)
+        .accessibilityAddTraits(.isModal)
+    }
+}
+
 extension View {
     /// Цвет, шрифт и язык форматов: одинаковы во всех окнах.
     func appTheme(_ model: AppModel) -> some View {
@@ -133,12 +168,14 @@ private struct TopBar: View {
                 TabButton(title: tab.title, isSelected: model.section == tab) { model.go(tab) }
             }
             Spacer()
-            Text("Тестовые данные")
-                .font(.caption11).secondaryText()
-                .padding(.horizontal, 8).padding(.vertical, 4)
-                .overlay { Capsule().strokeBorder(.white.opacity(0.14)) }
-                .padding(.trailing, 8)
-                .help("Приложение пока работает без настоящего бэкенда. Настоящие токены не вводи.")
+            if model.backend is MockBackend {
+                Text("Тестовые данные")
+                    .font(.caption11).secondaryText()
+                    .padding(.horizontal, 8).padding(.vertical, 4)
+                    .overlay { Capsule().strokeBorder(.white.opacity(0.14)) }
+                    .padding(.trailing, 8)
+                    .help("Приложение пока работает без настоящего бэкенда. Настоящие токены не вводи.")
+            }
             Button { model.go(.settings) } label: { Image(systemName: "gearshape") }
                 .buttonStyle(TabButtonStyle(isSelected: model.section == .settings))
                 .accessibilityLabel("Настройки")

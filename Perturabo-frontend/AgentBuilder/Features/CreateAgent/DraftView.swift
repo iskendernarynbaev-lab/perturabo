@@ -2,6 +2,7 @@ import SwiftUI
 
 struct DraftView: View {
     let editor: DraftEditor
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         VStack(spacing: 0) {
@@ -23,7 +24,7 @@ struct DraftView: View {
                 Rectangle().fill(.white.opacity(0.06)).frame(width: 1)
                 TestChatView(editor: editor).frame(width: 420)
             }
-            if editor.phase == .editing { EditBar(editor: editor) }
+            if editor.phase == .editing, !model.isSoon(.building) { EditBar(editor: editor) }
         }
     }
 

@@ -294,6 +294,23 @@
         }
       }
     },
+    "Агент не найден.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent not found."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агент не найден."
+          }
+        }
+      }
+    },
     "Агент просит разрешения": {
       "extractionState": "manual",
       "localizations": {
@@ -409,6 +426,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Агенты не работают"
+          }
+        }
+      }
+    },
+    "Агенты уже работают в другой копии приложения. Закрой её и попробуй ещё раз.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agents are already running in another copy of the app. Close it and try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Агенты уже работают в другой копии приложения. Закрой её и попробуй ещё раз."
           }
         }
       }
@@ -668,6 +702,23 @@
         }
       }
     },
+    "Версия не найдена.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version not found."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версия не найдена."
+          }
+        }
+      }
+    },
     "Внешний вид": {
       "extractionState": "manual",
       "localizations": {
@@ -681,6 +732,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Внешний вид"
+          }
+        }
+      }
+    },
+    "Внутренняя ошибка. Попробуй ещё раз.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Internal error. Try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Внутренняя ошибка. Попробуй ещё раз."
           }
         }
       }
@@ -889,6 +957,23 @@
         }
       }
     },
+    "Выбери хотя бы одно время и один день недели.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose at least one time and one weekday."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбери хотя бы одно время и один день недели."
+          }
+        }
+      }
+    },
     "Выбрать шаблон": {
       "extractionState": "manual",
       "localizations": {
@@ -1021,6 +1106,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Группы"
+          }
+        }
+      }
+    },
+    "Данные созданы в более новой версии приложения. Обнови его.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The data was created by a newer version of the app. Update it."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Данные созданы в более новой версии приложения. Обнови его."
           }
         }
       }
@@ -1603,6 +1705,23 @@
         }
       }
     },
+    "Запуск по расписанию появится позже": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scheduled runs are coming later"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запуск по расписанию появится позже"
+          }
+        }
+      }
+    },
     "Запускается кнопкой или сообщением в чате": {
       "extractionState": "manual",
       "localizations": {
@@ -1633,6 +1752,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open at login"
+          }
+        }
+      }
+    },
+    "Запускаю…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускаю…"
           }
         }
       }
@@ -1718,6 +1854,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запустить группу (⌘R)"
+          }
+        }
+      }
+    },
+    "Здесь можно будет поговорить с агентом.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will be able to chat with the agent here."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь можно будет поговорить с агентом."
+          }
+        }
+      }
+    },
+    "Здесь можно будет проверить агента до сохранения.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will be able to try the agent here before saving."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь можно будет проверить агента до сохранения."
           }
         }
       }
@@ -1956,6 +2126,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Инструкций пока нет"
+          }
+        }
+      }
+    },
+    "Инструмент добавлен дважды: %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This tool is added twice: %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Инструмент добавлен дважды: %@."
           }
         }
       }
@@ -2317,6 +2504,23 @@
         }
       }
     },
+    "Минут за запуск может быть от %@ до %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes per run can be from %@ to %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Минут за запуск может быть от %@ до %@."
+          }
+        }
+      }
+    },
     "Много работы": {
       "extractionState": "manual",
       "localizations": {
@@ -2606,6 +2810,23 @@
         }
       }
     },
+    "Напиши инструкции для агента.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write instructions for the agent."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напиши инструкции для агента."
+          }
+        }
+      }
+    },
     "Напиши инструкцию для этого шага": {
       "extractionState": "manual",
       "localizations": {
@@ -2810,6 +3031,40 @@
         }
       }
     },
+    "Не удалось запустить": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not start"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось запустить"
+          }
+        }
+      }
+    },
+    "Не удалось запустить службу агентов. Установи приложение заново.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not start the agent service. Install the app again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось запустить службу агентов. Установи приложение заново."
+          }
+        }
+      }
+    },
     "Не удалось сохранить черновик": {
       "extractionState": "manual",
       "localizations": {
@@ -2840,6 +3095,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Неактивная"
+          }
+        }
+      }
+    },
+    "Неизвестный часовой пояс: %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown time zone: %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестный часовой пояс: %@."
           }
         }
       }
@@ -2908,6 +3180,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "No tools"
+          }
+        }
+      }
+    },
+    "Нет сети. Проверь подключение к интернету.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No network. Check your internet connection."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет сети. Проверь подключение к интернету."
           }
         }
       }
@@ -4952,6 +5241,23 @@
         }
       }
     },
+    "Служба агентов остановилась. Попробуй ещё раз.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent service stopped. Try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Служба агентов остановилась. Попробуй ещё раз."
+          }
+        }
+      }
+    },
     "Сначала добавь агентов и заполни все шаги": {
       "extractionState": "manual",
       "localizations": {
@@ -4965,6 +5271,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сначала добавь агентов и заполни все шаги"
+          }
+        }
+      }
+    },
+    "Сначала сохрани черновик как агента.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the draft as an agent first."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала сохрани черновик как агента."
           }
         }
       }
@@ -5394,6 +5717,23 @@
         }
       }
     },
+    "Сумма за запуск может быть от %@ до %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cost per run can be from %@ to %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сумма за запуск может быть от %@ до %@."
+          }
+        }
+      }
+    },
     "Сумма за запуск, $": {
       "extractionState": "manual",
       "localizations": {
@@ -5441,6 +5781,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Так получится круг: агенты ждали бы друг друга вечно."
+          }
+        }
+      }
+    },
+    "Такого инструмента нет: %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no such tool: %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Такого инструмента нет: %@."
           }
         }
       }
@@ -5526,6 +5883,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тихая"
+          }
+        }
+      }
+    },
+    "Токен больше не действует. Замени его.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The token no longer works. Replace it."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Токен больше не действует. Замени его."
           }
         }
       }
@@ -5887,6 +6261,23 @@
         }
       }
     },
+    "Укажи имя агента.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give the agent a name."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Укажи имя агента."
+          }
+        }
+      }
+    },
     "Уменьшить": {
       "extractionState": "manual",
       "localizations": {
@@ -5934,6 +6325,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Часовой пояс"
+          }
+        }
+      }
+    },
+    "Части приложения разных версий. Установи его заново.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parts of the app are different versions. Install it again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Части приложения разных версий. Установи его заново."
           }
         }
       }
@@ -6295,6 +6703,23 @@
         }
       }
     },
+    "Шагов за запуск может быть от %@ до %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steps per run can be from %@ to %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шагов за запуск может быть от %@ до %@."
+          }
+        }
+      }
+    },
     "Шагов нет": {
       "extractionState": "manual",
       "localizations": {
@@ -6342,6 +6767,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Экономное"
+          }
+        }
+      }
+    },
+    "Эта возможность появится позже.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is coming later."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта возможность появится позже."
+          }
+        }
+      }
+    },
+    "Эта модель недоступна: %@. Выбери другую.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This model is not available: %@. Choose another one."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта модель недоступна: %@. Выбери другую."
           }
         }
       }
