@@ -51,7 +51,7 @@ struct AgentPageView: View {
                 if page.activeRun != nil {
                     Button { model.perform { try await page.stop() } } label: { Label("Стоп", systemImage: "stop.fill") }.buttonStyle(.secondary)
                 } else {
-                    Button("Запустить") { model.perform { try await page.start() } }.buttonStyle(.primary).disabled(agent.state == .paused)
+                    IfReady(.runs) { Button("Запустить") { model.perform { try await page.start() } }.buttonStyle(.primary).disabled(agent.state == .paused) }
                 }
                 Button(agent.state == .paused ? "Снять с паузы" : "Пауза") { model.setPaused(agent.state != .paused, agent) }
                     .buttonStyle(.secondary)
@@ -102,7 +102,7 @@ private struct AgentOverview: View {
                         Image(systemName: "exclamationmark.circle").accessibilityHidden(true)
                         Text("Не подключено: \(service.title). Без этого агент не запустится.")
                         Spacer()
-                        Button("Подключить") { model.connect(service) }.buttonStyle(.secondaryCompact)
+                        IfReady(.connections) { Button("Подключить") { model.connect(service) }.buttonStyle(.secondaryCompact) }
                     }
                     .card(padding: 12)
                 }
@@ -181,7 +181,9 @@ private struct AgentChat: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if let error = page.runsError {
+            if model.isSoon(.runs) {
+                EmptyState(icon: "text.bubble", title: "Скоро", message: "Здесь можно будет поговорить с агентом.").frame(maxHeight: .infinity)
+            } else if let error = page.runsError {
                 ErrorMessage(error: error) { page.refresh() }.padding(Metrics.windowEdge)
                 Spacer()
             } else if !page.hasLoadedRuns {
@@ -206,7 +208,7 @@ private struct AgentChat: View {
                 } stop: {
                     model.perform { try await page.stop() }
                 }
-                .disabled(agent.state == .paused)
+                .disabled(agent.state == .paused || model.isSoon(.runs))
             }
             .frame(maxWidth: 720)
             .padding(.horizontal, Metrics.windowEdge).padding(.vertical, 16)

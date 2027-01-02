@@ -72,4 +72,10 @@ extension HarnessError {
         if case let .stopped(exit) = self { return exit.code != Self.newerData }
         return true
     }
+
+    /// Стоит ли запускать снова без участия пользователя. Занятые данные скоро может отпустить прошлый harness.
+    var mayPass: Bool {
+        if case .cannotStart = self { return false }
+        return canRetry
+    }
 }

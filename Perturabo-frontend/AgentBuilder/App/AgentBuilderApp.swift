@@ -1,6 +1,30 @@
 import SwiftUI
 
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    /// Что закончить перед выходом.
+    static var shutDown: (() async -> Void)?
+    private var hasReplied = false
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard let shutDown = Self.shutDown else { return .terminateNow }
+        Self.shutDown = nil
+        Task {
+            await shutDown()
+            reply()
+        }
+        // Зависший бэкенд не должен держать приложение. Он и сам закончит, когда закроется его ввод.
+        let timer = Timer(timeInterval: 8, repeats: false) { [weak self] _ in MainActor.assumeIsolated { self?.reply() } }
+        RunLoop.main.add(timer, forMode: .common)
+        return .terminateLater
+    }
+
+    @MainActor private func reply() {
+        guard !hasReplied else { return }
+        hasReplied = true
+        NSApp.reply(toApplicationShouldTerminate: true)
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { !Preferences.keepsRunning }
 }
 
@@ -9,27 +33,28 @@ struct AgentBuilderApp: App {
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
     @State private var model: AppModel
     #if DEBUG
-    /// nil: приложение работает с настоящим harness.
+    /// nil: приложение работает с harness.
     private let mock: MockBackend?
     #endif
+
+    private static let harness = Bundle.main.bundleURL.appending(path: "Contents/Helpers/harness")
 
     init() {
         Localization.use(Preferences.language)
         #if DEBUG
         BrainSnapshot.runIfRequested()
-        // Для проверки: AgentBuilder -scenario busy -section agents
-        let scenario = UserDefaults.standard.string(forKey: "scenario").flatMap(MockScenario.init) ?? .normal
-        // С настоящим harness: AgentBuilder -harness /путь/к/harness -data /папка
-        let harness = UserDefaults.standard.string(forKey: "harness").map {
-            HarnessBackend(executable: URL(filePath: $0), data: UserDefaults.standard.string(forKey: "data").map { URL(filePath: $0) })
-        }
-        let mock = harness == nil ? MockBackend(scenario: scenario) : nil
+        // Тестовые данные вместо harness: AgentBuilder -scenario busy -section agents
+        let scenario = UserDefaults.standard.string(forKey: "scenario").flatMap(MockScenario.init)
+        let mock = scenario.map { MockBackend(scenario: $0) }
         self.mock = mock
-        let model = AppModel(backend: harness ?? mock ?? MockBackend())
+        // Другая папка с данными: AgentBuilder -data /папка
+        let data = UserDefaults.standard.string(forKey: "data").map { URL(filePath: $0) }
+        let model = AppModel(backend: mock ?? HarnessBackend(executable: Self.harness, data: data))
         if let section = UserDefaults.standard.string(forKey: "section").flatMap(AppSection.init) { model.go(section) }
         #else
-        let model = AppModel(backend: MockBackend())
+        let model = AppModel(backend: HarnessBackend(executable: Self.harness))
         #endif
+        AppDelegate.shutDown = { await model.shutDown() }
         _model = State(initialValue: model)
     }
 

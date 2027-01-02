@@ -30,12 +30,18 @@ actor HarnessClient {
     private var exit: HarnessProcess.Exit?
 
     /// Запускает harness и здоровается. Готовый клиент уже принимает любые запросы.
-    static func launch(executable: URL, arguments: [String] = [], language: String) async throws -> HarnessClient {
+    /// Молчит дольше `patience`: процесс завис, останавливаем. Запас нужен на обновление большой базы.
+    static func launch(executable: URL, arguments: [String] = [], language: String, patience: Duration = .seconds(30)) async throws -> HarnessClient {
         let process: HarnessProcess
         do { process = try HarnessProcess(executable: executable, arguments: arguments) } catch {
             throw HarnessError.cannotStart(error.localizedDescription)
         }
         let client = HarnessClient(process)
+        let watchdog = Task {
+            try await Task.sleep(for: patience)
+            await client.stop(patience: .zero)
+        }
+        defer { watchdog.cancel() }
         do { try await client.greet(language: language) } catch {
             await client.stop()
             throw error
@@ -147,6 +153,9 @@ actor HarnessClient {
     }
 
     // MARK: - Конец
+
+    /// Ждёт, пока процесс закончится.
+    func ended() async -> HarnessProcess.Exit { await process.exit() }
 
     /// Просит harness закончить и ждёт. Сам он завершает работу не дольше пяти секунд.
     @discardableResult func stop(patience: Duration = .seconds(7)) async -> HarnessProcess.Exit { await process.stop(patience: patience) }

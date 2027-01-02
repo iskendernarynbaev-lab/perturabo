@@ -158,16 +158,39 @@ final class HarnessBackendTests: XCTestCase {
         }
     }
 
-    func testStartsAgainAfterStop() async throws {
-        let b = try make(data: folder())
+    /// Готовность частей приложения не должна расходиться с тем, что на самом деле отвечает harness.
+    func testSoonMatchesHarness() async throws {
+        let b = try make(), draft = AgentDraft(agent: agent())
+        let probes: [Feature: () async throws -> Void] = [
+            .building: { _ = try await b.buildDraft(task: "x", limits: RunLimits()) },
+            .runs: { _ = try await b.testRun(draft: draft, message: "x") },
+            .groups: { _ = try await b.createGroup() },
+            .connections: { _ = try await b.check(.telegram(token: "test", chat: nil)) },
+        ]
+        for feature in Feature.allCases {
+            let got = await error(try XCTUnwrap(probes[feature], "\(feature)"))
+            XCTAssertEqual(got?.message == "Эта возможность появится позже.", b.soon.contains(feature), "\(feature)")
+        }
+        XCTAssertTrue(MockBackend(scenario: .normal).soon.isEmpty)
+    }
+
+    func testRealHarnessComesBackAfterCrash() async throws {
+        guard let path = ProcessInfo.processInfo.environment["HARNESS"] else { throw XCTSkip("harness не собран") }
+        let data = try folder(), clients = Box<HarnessClient>()
+        let b = HarnessBackend(language: "ru", restarts: .init(pauses: [.milliseconds(50), .seconds(1)])) { language in
+            let client = try await HarnessClient.launch(executable: URL(filePath: path), arguments: ["-data", data.path], language: language)
+            await clients.add(client)
+            return client
+        }
         let saved = try await b.save(agent())
         var events = await b.events().makeAsyncIterator()
-        await b.stop()
-        // Пока конец процесса не замечен, просьба может получить отказ.
-        var all: [Agent]?
-        for _ in 0..<200 where all == nil { all = try? await b.agents(); if all == nil { try await Task.sleep(for: .milliseconds(10)) } }
-        XCTAssertEqual(all, [saved])
+        await clients.all[0].stop(patience: .zero) // бэкенд этого не просил, для него это падение
         guard case .restarted? = await events.next() else { return XCTFail("экраны не узнали о перезапуске") }
+        let all = try await b.agents()
+        XCTAssertEqual(all, [saved])
+        let launches = await clients.all.count
+        XCTAssertEqual(launches, 2)
+        await b.stop()
     }
 
     // MARK: - Без настоящего harness
@@ -190,14 +213,146 @@ final class HarnessBackendTests: XCTestCase {
         await b.stop()
     }
 
-    func testFailedLaunchIsExplainedAndTriedAgain() async {
+    // MARK: - Перезапуск
+
+    /// Harness на sh: здоровается, а на первый же запрос делает то, что велено.
+    private func shell(_ script: String) async throws -> HarnessClient {
+        try await HarnessClient.launch(executable: URL(filePath: "/bin/sh"), arguments: ["-c", """
+        IFS= read -r m; echo '{"jsonrpc":"2.0","id":1,"result":{"protocol":1,"version":"x"}}'
+        \(script)
+        """], language: "ru")
+    }
+
+    private let fast = HarnessBackend.Restarts(pauses: [.milliseconds(5), .milliseconds(5), .milliseconds(5)])
+
+    private func unavailable(_ event: BackendEvent?) -> BackendError? {
+        if case let .unavailable(error)? = event { error } else { nil }
+    }
+
+    /// Пока harness поднимается, просьбы ждут, а не получают отказ.
+    func testRequestsWaitForRetries() async throws {
         let count = Counter()
-        let b = HarnessBackend(language: "ru") { _ in await count.add(); throw HarnessError.stopped(.init(code: 3, reason: "")) }
-        let first = await error { _ = try await b.agents() }, second = await error { _ = try await b.agents() }
-        XCTAssertEqual(first?.message, "Агенты уже работают в другой копии приложения. Закрой её и попробуй ещё раз.")
-        XCTAssertEqual(first, second)
+        let b = HarnessBackend(language: "ru", restarts: fast) { _ in
+            await count.add()
+            if await count.value < 3 { throw HarnessError.stopped(.init(code: 1, reason: "")) }
+            return try await self.shell(#"IFS= read -r m; echo '{"jsonrpc":"2.0","id":2,"result":[]}'; cat > /dev/null"#)
+        }
+        let agents = try await b.agents()
+        XCTAssertTrue(agents.isEmpty)
         let launches = await count.value
-        XCTAssertEqual(launches, 2)
+        XCTAssertEqual(launches, 3)
+        await b.stop()
+    }
+
+    func testGivesUpAndRestartsOnRequest() async throws {
+        let count = Counter()
+        let b = HarnessBackend(language: "ru", restarts: fast) { _ in
+            await count.add()
+            if await count.value <= 4 { throw HarnessError.stopped(.init(code: 3, reason: "")) }
+            return try await self.shell("cat > /dev/null")
+        }
+        var events = await b.events().makeAsyncIterator()
+        let locked = BackendError(message: "Агенты уже работают в другой копии приложения. Закрой её и попробуй ещё раз.", action: .retry)
+        let first = await error { _ = try await b.agents() }, second = await error { _ = try await b.agents() }
+        XCTAssertEqual([first, second], [locked, locked])
+        var launches = await count.value
+        XCTAssertEqual(launches, 4, "одна попытка и три повтора, новые просьбы ничего не запускают")
+        let told = unavailable(await events.next())
+        XCTAssertEqual(told, locked)
+        // Кто подписался позже, тоже узнаёт о сбое.
+        var late = await b.events().makeAsyncIterator()
+        let toldLate = unavailable(await late.next())
+        XCTAssertEqual(toldLate, locked)
+
+        await b.restart()
+        launches = await count.value
+        XCTAssertEqual(launches, 5)
+        guard case .restarted? = await events.next() else { return XCTFail("экраны не узнали о запуске") }
+        await b.restart() // уже работает
+        launches = await count.value
+        XCTAssertEqual(launches, 5)
+        await b.stop()
+    }
+
+    func testHopelessFailuresAreNotRepeated() async {
+        for failure in [HarnessError.cannotStart("x"), .stopped(.init(code: 4, reason: ""))] {
+            let count = Counter()
+            let b = HarnessBackend(language: "ru", restarts: fast) { _ in await count.add(); throw failure }
+            _ = await error { _ = try await b.agents() }
+            let launches = await count.value
+            XCTAssertEqual(launches, 1, "\(failure)")
+        }
+    }
+
+    /// Здоровается и сразу падает: без предела это длилось бы вечно.
+    func testCrashLoopEnds() async throws {
+        let count = Counter()
+        let b = HarnessBackend(language: "ru", restarts: fast) { _ in await count.add(); return try await self.shell("exit 1") }
+        let events = await b.events()
+        _ = await error { _ = try await b.agents() }
+        for await event in events { if let error = unavailable(event) { XCTAssertEqual(error.action, .retry); break } }
+        let launches = await count.value
+        XCTAssertEqual(launches, 4)
+    }
+
+    /// Давние падения не копятся.
+    func testHealthyWorkForgivesOldFailures() async throws {
+        let count = Counter()
+        let b = HarnessBackend(language: "ru", restarts: .init(pauses: [.milliseconds(5)], healthyAfter: .zero)) { _ in
+            await count.add()
+            return try await self.shell(await count.value < 6 ? "exit 1" : "cat > /dev/null")
+        }
+        _ = await error { _ = try await b.agents() }
+        for _ in 0..<1000 { if await count.value == 6 { break }; try await Task.sleep(for: .milliseconds(5)) }
+        let launches = await count.value
+        XCTAssertEqual(launches, 6)
+        await b.stop()
+    }
+
+    func testNothingStartsAfterStop() async throws {
+        let count = Counter()
+        let b = HarnessBackend(language: "ru", restarts: fast) { _ in await count.add(); return try await self.shell("cat > /dev/null") }
+        let before = Task { try await b.agents() }
+        while await count.value == 0 { await Task.yield() }
+        await b.stop()
+        _ = await before.result
+        await b.restart()
+        do { _ = try await b.agents(); XCTFail("ответил после остановки") } catch { XCTAssertTrue(error is CancellationError, "\(error)") }
+        try await Task.sleep(for: .milliseconds(50))
+        let launches = await count.value
+        XCTAssertEqual(launches, 1)
+    }
+
+    func testSilentHarnessIsStopped() async {
+        let started = ContinuousClock.now
+        do {
+            _ = try await HarnessClient.launch(executable: URL(filePath: "/bin/sh"), arguments: ["-c", "exec sleep 30"], language: "ru", patience: .milliseconds(100))
+            XCTFail("запустился")
+        } catch { XCTAssertEqual(error as? HarnessError, .stopped(.init(code: nil, reason: ""))) }
+        XCTAssertLessThan(ContinuousClock.now - started, .seconds(5))
+    }
+
+    /// Приложение убили без предупреждения: попросить harness закончить некому.
+    func testRealHarnessExitsWhenAppDies() async throws {
+        guard let path = ProcessInfo.processInfo.environment["HARNESS"] else { throw XCTSkip("harness не собран") }
+        let data = try folder(), input = data.appending(path: "input").path
+        try FileManager.default.createDirectory(at: data, withIntermediateDirectories: true)
+        XCTAssertEqual(mkfifo(input, 0o600), 0)
+        func run(_ script: String) throws -> Process {
+            let process = Process()
+            process.executableURL = URL(filePath: "/bin/sh")
+            process.arguments = ["-c", script, path, data.path, input]
+            process.standardOutput = FileHandle.nullDevice
+            try process.run()
+            return process
+        }
+        let app = try run(#"exec sleep 20 > "$2""#), harness = try run(#"exec "$0" -data "$1" < "$2""#)
+        defer { app.terminate(); harness.terminate() }
+        for _ in 0..<500 where !FileManager.default.fileExists(atPath: data.appending(path: "data.db").path) { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertTrue(harness.isRunning)
+        kill(app.processIdentifier, SIGKILL)
+        for _ in 0..<700 where harness.isRunning { try await Task.sleep(for: .milliseconds(10)) }
+        XCTAssertFalse(harness.isRunning, "harness остался работать без приложения")
     }
 
     /// Запись черновика уже отправлена, когда его удаляют: harness успевает записать и не слышит отмену.
@@ -224,6 +379,11 @@ final class HarnessBackendTests: XCTestCase {
         XCTAssertEqual(try String(contentsOf: log, encoding: .utf8), "save\ncancel\nsaved\ndelete\n")
         await b.stop()
     }
+}
+
+private actor Box<Value: Sendable> {
+    private(set) var all: [Value] = []
+    func add(_ value: Value) { all.append(value) }
 }
 
 private actor Counter {

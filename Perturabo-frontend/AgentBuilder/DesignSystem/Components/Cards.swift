@@ -76,7 +76,7 @@ struct AgentCard<MenuItems: View>: View {
                 if agent.state == .draft {
                     Button("Продолжить", action: open)
                 } else {
-                    Button("Запустить", action: run).disabled(isBusy || agent.state == .paused)
+                    IfReady(.runs) { Button("Запустить", action: run).disabled(isBusy || agent.state == .paused) }
                 }
             }
             .buttonStyle(.secondaryCompact)

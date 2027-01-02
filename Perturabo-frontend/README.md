@@ -6,11 +6,14 @@ The macOS app: Home with the brain, agents, groups with an interactive graph, te
     ./test.sh           # tests
     CONFIG=Release ./run.sh
 
+Needs Go (`brew install go`): the build compiles the harness from `../perturabo-backend`, puts it into `Contents/Helpers` and signs it.
+
 Or open `AgentBuilder.xcodeproj` in Xcode. The project is generated from `project.yml`: run `xcodegen generate` after adding files.
 
-- `AgentBuilder/Backend/AgentBackend.swift`: the protocol, the only thing screens know about. `MockBackend` is created only in `AgentBuilderApp`.
+- `AgentBuilder/Backend/AgentBackend.swift`: the protocol, the only thing screens know about. `HarnessBackend` in `Backend/Harness/` starts the harness, restarts it after a crash and talks to it. Agents are stored in `~/Library/Application Support/AgentBuilder`.
+- Mock data instead of the harness (Debug): `-scenario normal`. Another data folder (Debug): `-data /path`.
 - `AgentBuilder/Features/Groups/`: agent groups. The graph rules are in `Models/Group.swift`.
-- The Debug menu (Debug builds only): scenarios, brain events and a window with all components.
+- The Debug menu (Debug builds only): scenarios (with mock data), brain events and a window with all components.
 - `AgentBuilder/DesignSystem/`: colours, fonts, statuses, components.
 - `AgentBuilder/Brain/`: brain rendering and states. Motion constants live in `BrainRenderer.Tuning`.
 - `AgentBuilder/Resources/BrainShaders.msl`: shaders, compiled when the app starts.
@@ -30,4 +33,4 @@ System fonts only: expanded SF Pro for titles and numbers, regular SF Pro for te
 
 ## Connections
 
-Tokens are not saved or sent anywhere. To see a rejected token, enter `wrong`.
+Coming later with the harness. With mock data the forms work, but tokens are not saved or sent anywhere. To see a rejected token, enter `wrong`.

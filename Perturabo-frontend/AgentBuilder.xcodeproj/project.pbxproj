@@ -530,6 +530,7 @@
 			buildConfigurationList = C90382ACD887007B25221251 /* Build configuration list for PBXNativeTarget "AgentBuilder" */;
 			buildPhases = (
 				78FB94F82A9A720A31B15029 /* Sources */,
+				17B272B859B0FC3F2D01329D /* Build harness */,
 				F8A47EAD284AFBA3106DAA9D /* Resources */,
 			);
 			buildRules = (
@@ -621,6 +622,29 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		17B272B859B0FC3F2D01329D /* Build harness */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build harness";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Helpers/harness",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/bin/sh\n# Шаг сборки Xcode: собирает harness из соседней папки, кладёт в приложение и подписывает.\n# Само приложение Xcode подписывает позже, вместе с уже готовым harness.\nset -e\n# Xcode не знает, куда Homebrew и установщик Go кладут программы.\nPATH=\"$PATH:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin\"\ncommand -v go > /dev/null || { echo \"error: для сборки нужен Go: brew install go\"; exit 1; }\n\nOUT=\"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Helpers\"\nmkdir -p \"$OUT\" \"$DERIVED_FILE_DIR\"\ncd \"$SRCROOT/../perturabo-backend\"\n\nset --\nfor ARCH in $ARCHS; do\n  case \"$ARCH\" in\n    arm64) GOARCH=arm64;;\n    x86_64) GOARCH=amd64;;\n    *) echo \"error: неизвестная архитектура $ARCH\"; exit 1;;\n  esac\n  # -trimpath: в программе не остаётся путей с этого компьютера.\n  CGO_ENABLED=0 GOOS=darwin GOARCH=$GOARCH go build -trimpath -ldflags \"-s -w -X main.version=$MARKETING_VERSION\" \\\n    -o \"$DERIVED_FILE_DIR/harness-$ARCH\" ./cmd/harness\n  set -- \"$@\" \"$DERIVED_FILE_DIR/harness-$ARCH\"\ndone\nlipo -create \"$@\" -output \"$OUT/harness\"\ncodesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" --identifier \"$PRODUCT_BUNDLE_IDENTIFIER.harness\" --timestamp=none \"$OUT/harness\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		09A1ABECF793833988B2DE09 /* Sources */ = {

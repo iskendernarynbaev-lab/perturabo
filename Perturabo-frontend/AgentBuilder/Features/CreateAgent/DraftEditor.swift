@@ -332,6 +332,9 @@ final class DraftEditor {
         }
     }
 
+    /// Ждёт, пока запишется всё, что уже отправлено на запись.
+    func settled() async { await saving?.value }
+
     /// Черновик становится агентом.
     func finish() async throws {
         guard canSave else { return }

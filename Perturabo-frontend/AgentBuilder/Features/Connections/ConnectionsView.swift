@@ -43,10 +43,12 @@ private struct ConnectionCard: View {
             }
             .secondaryText().lineLimit(1)
             HStack(spacing: 8) {
-                switch connection.state {
-                case .notConnected: Button("Подключить") { model.connect(connection.service) }.buttonStyle(.secondaryCompact)
-                case .needsNewToken: Button("Заменить токен") { model.connect(connection.service) }.buttonStyle(.primaryCompact)
-                case .connected, .checking: Button("Заменить токен") { model.connect(connection.service) }.buttonStyle(.secondaryCompact)
+                IfReady(.connections) {
+                    switch connection.state {
+                    case .notConnected: Button("Подключить") { model.connect(connection.service) }.buttonStyle(.secondaryCompact)
+                    case .needsNewToken: Button("Заменить токен") { model.connect(connection.service) }.buttonStyle(.primaryCompact)
+                    case .connected, .checking: Button("Заменить токен") { model.connect(connection.service) }.buttonStyle(.secondaryCompact)
+                    }
                 }
                 if isConnected {
                     Button("Отключить") { isConfirming = true }.buttonStyle(AppButtonStyle(kind: .plain, compact: true))

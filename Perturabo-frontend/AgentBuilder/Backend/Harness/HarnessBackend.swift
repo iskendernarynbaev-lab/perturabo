@@ -1,13 +1,32 @@
 import Foundation
 
 /// Настоящий бэкенд: переводит просьбы экранов в запросы к harness.
-/// Запускает его при первой просьбе. Если harness остановился, следующая просьба запустит новый.
+/// Запускает его при первой просьбе и поднимает после падения. Просьбы в это время ждут.
 actor HarnessBackend: AgentBackend {
+    /// Когда пробовать снова.
+    struct Restarts: Sendable {
+        /// Паузы перед повторами. Закончились: больше не пробуем, пока не попросит пользователь.
+        /// В сумме дольше пяти секунд: столько прошлый harness может дорабатывать и держать данные.
+        var pauses: [Duration] = [.milliseconds(500), .seconds(1), .seconds(2), .seconds(4)]
+        /// Проработал столько: прошлые падения больше не считаем.
+        var healthyAfter = Duration.seconds(60)
+    }
+
+    /// Появляется с новыми шагами плана, тогда убираем отсюда.
+    nonisolated let soon = Set(Feature.allCases)
+
     private let launch: @Sendable (_ language: String) async throws -> HarnessClient
+    private let restarts: Restarts
     private var language: String
+    /// Работающий harness или его запуск вместе с повторами.
     private var current: Task<HarnessClient, Error>?
-    /// Сколько раз harness уже запускался удачно.
-    private var launches = 0
+    /// Неудачи подряд.
+    private var failures = 0
+    /// Почему больше не пробуем.
+    private var failure: HarnessError?
+    /// Экраны уже что-то пропустили и должны узнать о запуске.
+    private var missedEvents = false
+    private var isStopped = false
     private var subscribers: [UUID: AsyncStream<BackendEvent>.Continuation] = [:]
 
     /// `data`: папка с базой и журналом. nil: обычная, в Application Support.
@@ -17,34 +36,79 @@ actor HarnessBackend: AgentBackend {
         }
     }
 
-    init(language: String, launch: @escaping @Sendable (_ language: String) async throws -> HarnessClient) {
+    init(language: String, restarts: Restarts = Restarts(), launch: @escaping @Sendable (_ language: String) async throws -> HarnessClient) {
         self.language = language
         self.launch = launch
+        self.restarts = restarts
     }
-
-    /// Ждёт, пока harness закончит работу.
-    func stop() async { _ = await (try? current?.value)?.stop() }
 
     // MARK: - Связь
 
     private func client() async throws -> HarnessClient {
-        if let current { return try await current.value }
-        // Отдельная задача: если тот, кто попросил первым, передумал, остальным harness всё равно нужен.
-        let starting = Task { [launch, language] in try await launch(language) }
+        if isStopped { throw CancellationError() }
+        if let failure { throw failure }
+        return try await (current ?? start()).value
+    }
+
+    /// Отдельная задача: если тот, кто попросил первым, передумал, остальным harness всё равно нужен.
+    private func start() -> Task<HarnessClient, Error> {
+        let starting = Task { try await launchUntilWorks() }
         current = starting
-        do {
-            let client = try await starting.value
-            launches += 1
-            if launches > 1 { emit(.restarted) }
-            Task {
-                for await event in client.events { emit(event) }
-                if current == starting { current = nil }
+        return starting
+    }
+
+    private func launchUntilWorks() async throws -> HarnessClient {
+        while true {
+            if failures > 0 { try await Task.sleep(for: restarts.pauses[failures - 1]) }
+            do {
+                let client = try await launch(language)
+                watch(client)
+                return client
+            } catch {
+                try Task.checkCancellation()
+                try count(error as? HarnessError ?? .cannotStart(error.localizedDescription))
             }
-            return client
-        } catch {
-            current = nil
-            throw error
         }
+    }
+
+    /// Бросает ошибку, если пробовать больше не стоит.
+    private func count(_ error: HarnessError) throws {
+        failures += 1
+        guard !error.mayPass || failures > restarts.pauses.count else { return }
+        failure = error
+        current = nil
+        missedEvents = true
+        emit(.unavailable(BackendError(BackendError.explaining(error))))
+        throw error
+    }
+
+    private func watch(_ client: HarnessClient) {
+        if missedEvents { emit(.restarted) }
+        missedEvents = false
+        let started = ContinuousClock.now
+        Task {
+            for await event in client.events { emit(event) }
+            let exit = await client.ended()
+            guard !isStopped else { return }
+            if ContinuousClock.now - started >= restarts.healthyAfter { failures = 0 }
+            missedEvents = true
+            // Поднимаем сразу, не дожидаясь просьбы: по расписанию агенты работают и без открытых экранов.
+            if (try? count(.stopped(exit))) != nil { _ = start() }
+        }
+    }
+
+    func restart() async {
+        guard failure != nil, !isStopped else { return }
+        failure = nil
+        failures = 0
+        _ = try? await start().value
+    }
+
+    /// Ждёт, пока harness закончит работу.
+    func stop() async {
+        isStopped = true
+        current?.cancel()
+        _ = await (try? current?.value)?.stop()
     }
 
     private struct Nothing: Encodable {}
@@ -73,6 +137,8 @@ actor HarnessBackend: AgentBackend {
         let (stream, continuation) = AsyncStream.makeStream(of: BackendEvent.self)
         continuation.onTermination = { [weak self] _ in Task { await self?.unsubscribe(id) } }
         subscribers[id] = continuation
+        // Запуск мог сорваться раньше, чем экраны начали слушать.
+        if let failure { continuation.yield(.unavailable(BackendError(BackendError.explaining(failure)))) }
         return stream
     }
 

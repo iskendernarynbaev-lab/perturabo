@@ -48,7 +48,7 @@ An interactive brain reacts to the cursor and to working agents. The accent colo
 
 ## Getting started
 
-You need macOS 14 or later and Xcode.
+You need macOS 14 or later, Xcode and Go (`brew install go`).
 
 ```bash
 git clone https://github.com/iskendernarynbaev-lab/perturabo.git

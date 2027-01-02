@@ -1705,6 +1705,23 @@
         }
       }
     },
+    "Запуск по расписанию появится позже": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scheduled runs are coming later"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запуск по расписанию появится позже"
+          }
+        }
+      }
+    },
     "Запускается кнопкой или сообщением в чате": {
       "extractionState": "manual",
       "localizations": {
@@ -1735,6 +1752,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open at login"
+          }
+        }
+      }
+    },
+    "Запускаю…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запускаю…"
           }
         }
       }
@@ -1820,6 +1854,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Запустить группу (⌘R)"
+          }
+        }
+      }
+    },
+    "Здесь можно будет поговорить с агентом.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will be able to chat with the agent here."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь можно будет поговорить с агентом."
+          }
+        }
+      }
+    },
+    "Здесь можно будет проверить агента до сохранения.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will be able to try the agent here before saving."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь можно будет проверить агента до сохранения."
           }
         }
       }
@@ -2959,6 +3027,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не так"
+          }
+        }
+      }
+    },
+    "Не удалось запустить": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not start"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось запустить"
           }
         }
       }

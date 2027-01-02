@@ -32,8 +32,13 @@ struct MainWindow: View {
                 ConnectionOverlay(editor: connection) { model.closeConnection() }.id(connection.id).transition(.opacity)
             }
         }
+        .disabled(model.failure != nil)
+        .accessibilityHidden(model.failure != nil)
+        // Открытый черновик остаётся под этим экраном и никуда не пропадает.
+        .overlay { if let failure = model.failure { FailureScreen(failure: failure).transition(.opacity) } }
+        .animation(.easeOut(duration: 0.2), value: model.failure)
         .overlay(alignment: .bottom) {
-            if let error = model.actionError {
+            if let error = model.actionError, model.failure == nil {
                 HStack(spacing: 8) {
                     ErrorMessage(error: error) { model.retryFailedAction() }
                     Button { model.dismissError() } label: { Image(systemName: "xmark") }
@@ -104,6 +109,36 @@ struct MainWindow: View {
         case .connections: ConnectionsView()
         case .settings: SettingsView()
         }
+    }
+}
+
+/// Бэкенд не поднялся: без него показывать нечего.
+private struct FailureScreen: View {
+    let failure: BackendError
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: Status.failed.icon).font(.system(size: 32)).secondaryText().accessibilityHidden(true)
+            Text("Не удалось запустить").font(.screenTitle).accessibilityAddTraits(.isHeader)
+            Text(verbatim: failure.message).secondaryText()
+            HStack(spacing: 12) {
+                if model.isRestarting {
+                    ProgressView().controlSize(.small)
+                    Text("Запускаю…").secondaryText()
+                } else if failure.action == .retry {
+                    Button("Повторить") { model.restartBackend() }.buttonStyle(.primary)
+                }
+            }
+            .frame(height: 36)
+            .padding(.top, 8)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: 480)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.background)
+        .contentShape(.rect)
+        .accessibilityAddTraits(.isModal)
     }
 }
 
