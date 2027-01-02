@@ -11,12 +11,13 @@ enum Localization {
     private(set) static var code = "ru"
     private(set) static var bundle = Bundle.main
 
-    static func use(_ language: AppLanguage) {
+    /// `home`: где лежит каталог строк. В тестах это не главная программа.
+    static func use(_ language: AppLanguage, home: Bundle = .main) {
         switch language {
         case .ru, .en: code = language.rawValue
         case .system: code = Locale.preferredLanguages.lazy.map { $0.prefix(2) }.first { ["ru", "en"].contains($0) }.map(String.init) ?? "en"
         }
-        bundle = Bundle.main.path(forResource: code, ofType: "lproj").flatMap(Bundle.init(path:)) ?? .main
+        bundle = home.path(forResource: code, ofType: "lproj").flatMap(Bundle.init(path:)) ?? home
     }
 }
 

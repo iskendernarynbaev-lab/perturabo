@@ -46,6 +46,7 @@ targets:
       - AgentBuilder/Features/Groups/GroupPage.swift
       - AgentBuilder/App/Loader.swift
       - AgentBuilder/Features/Settings/LoginItem.swift
+      - AgentBuilder/Resources/Localizable.xcstrings
       # Примеры сообщений, общие с тестами harness.
       - path: ../perturabo-backend/testdata/contract
         type: folder

@@ -220,7 +220,7 @@ final class HarnessClientTests: XCTestCase {
 
     func testBigMessages() async throws {
         let client = try await fake("""
-        line; printf '{"jsonrpc":"2.0","id":2,"result":"'; printf '%s' "$message" | tail -c +30 | tr -d '{}"\\\\:,.'; say '"}'
+        line; printf '{"jsonrpc":"2.0","id":2,"result":"'; printf '%s' "$message" | tr -d '{}"\\\\:,.'; say '"}'
         cat > /dev/null
         """)
         let big = String(repeating: "я", count: 1_000_000)

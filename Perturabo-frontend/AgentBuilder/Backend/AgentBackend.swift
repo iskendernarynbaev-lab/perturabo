@@ -1,7 +1,7 @@
 import Foundation
 
 /// Всё, что экраны могут попросить. Экраны знают только этот протокол:
-/// сейчас за ним MockBackend, позже клиент harness.
+/// за ним HarnessBackend, а для отладки и тестов MockBackend.
 protocol AgentBackend: Sendable {
     // Агенты
     func agents() async throws -> [Agent]
@@ -94,6 +94,8 @@ enum BackendEvent: Sendable {
     case groupChanged(AgentGroup)
     case groupDeleted(AgentGroup.ID)
     case groupRunChanged(GroupRun)
+    /// Часть событий могла потеряться: списки стоит перечитать, открытое не трогать.
+    case restarted
     /// Данные сменились целиком, всё нужно загрузить заново.
     case reset
 }

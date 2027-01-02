@@ -1,6 +1,20 @@
 [
   {"code": "hello_required", "params": {}},
   {"code": "protocol_mismatch", "params": {"app": "2", "harness": "1"}},
+  {"code": "not_ready", "params": {}},
+  {"code": "agent_not_found", "params": {}},
+  {"code": "version_not_found", "params": {}},
+  {"code": "draft_not_saved", "params": {}},
+  {"code": "name_required", "params": {}},
+  {"code": "instructions_required", "params": {}},
+  {"code": "limit_out_of_range", "params": {"limit": "maxSteps", "min": "1", "max": "200"}},
+  {"code": "limit_out_of_range", "params": {"limit": "maxMinutes", "min": "1", "max": "120"}},
+  {"code": "limit_out_of_range", "params": {"limit": "maxCost", "min": "0.01", "max": "100"}},
+  {"code": "schedule_empty", "params": {}},
+  {"code": "time_zone_unknown", "params": {"timeZone": "Mars/Base"}},
+  {"code": "tool_repeated", "params": {"tool": "jira.search"}},
+  {"code": "tool_unknown", "params": {"tool": "mail.send"}},
+  {"code": "model_unknown", "params": {"model": "old-model"}},
   {"code": "offline", "params": {}, "action": {"kind": "retry"}},
   {"code": "token_expired", "params": {}, "action": {"kind": "reconnect", "service": "jira"}}
 ]

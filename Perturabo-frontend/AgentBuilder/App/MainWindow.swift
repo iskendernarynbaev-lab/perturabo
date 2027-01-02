@@ -133,12 +133,14 @@ private struct TopBar: View {
                 TabButton(title: tab.title, isSelected: model.section == tab) { model.go(tab) }
             }
             Spacer()
-            Text("Тестовые данные")
-                .font(.caption11).secondaryText()
-                .padding(.horizontal, 8).padding(.vertical, 4)
-                .overlay { Capsule().strokeBorder(.white.opacity(0.14)) }
-                .padding(.trailing, 8)
-                .help("Приложение пока работает без настоящего бэкенда. Настоящие токены не вводи.")
+            if model.backend is MockBackend {
+                Text("Тестовые данные")
+                    .font(.caption11).secondaryText()
+                    .padding(.horizontal, 8).padding(.vertical, 4)
+                    .overlay { Capsule().strokeBorder(.white.opacity(0.14)) }
+                    .padding(.trailing, 8)
+                    .help("Приложение пока работает без настоящего бэкенда. Настоящие токены не вводи.")
+            }
             Button { model.go(.settings) } label: { Image(systemName: "gearshape") }
                 .buttonStyle(TabButtonStyle(isSelected: model.section == .settings))
                 .accessibilityLabel("Настройки")

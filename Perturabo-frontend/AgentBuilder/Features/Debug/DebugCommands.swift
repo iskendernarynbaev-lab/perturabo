@@ -3,15 +3,17 @@ import SwiftUI
 
 struct DebugCommands: Commands {
     let model: AppModel
-    let mock: MockBackend
+    let mock: MockBackend?
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
         let _ = model.language
         CommandMenu(L("Отладка")) {
-            Section(L("Сценарий")) {
-                ForEach(MockScenario.allCases) { scenario in
-                    Button(scenario.title) { Task { await mock.load(scenario) } }
+            if let mock {
+                Section(L("Сценарий")) {
+                    ForEach(MockScenario.allCases) { scenario in
+                        Button(scenario.title) { Task { await mock.load(scenario) } }
+                    }
                 }
             }
             Section(L("Мозг")) {

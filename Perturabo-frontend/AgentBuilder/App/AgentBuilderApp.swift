@@ -9,7 +9,8 @@ struct AgentBuilderApp: App {
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
     @State private var model: AppModel
     #if DEBUG
-    private let mock: MockBackend
+    /// nil: приложение работает с настоящим harness.
+    private let mock: MockBackend?
     #endif
 
     init() {
@@ -18,9 +19,13 @@ struct AgentBuilderApp: App {
         BrainSnapshot.runIfRequested()
         // Для проверки: AgentBuilder -scenario busy -section agents
         let scenario = UserDefaults.standard.string(forKey: "scenario").flatMap(MockScenario.init) ?? .normal
-        let mock = MockBackend(scenario: scenario)
+        // С настоящим harness: AgentBuilder -harness /путь/к/harness -data /папка
+        let harness = UserDefaults.standard.string(forKey: "harness").map {
+            HarnessBackend(executable: URL(filePath: $0), data: UserDefaults.standard.string(forKey: "data").map { URL(filePath: $0) })
+        }
+        let mock = harness == nil ? MockBackend(scenario: scenario) : nil
         self.mock = mock
-        let model = AppModel(backend: mock)
+        let model = AppModel(backend: harness ?? mock ?? MockBackend())
         if let section = UserDefaults.standard.string(forKey: "section").flatMap(AppSection.init) { model.go(section) }
         #else
         let model = AppModel(backend: MockBackend())

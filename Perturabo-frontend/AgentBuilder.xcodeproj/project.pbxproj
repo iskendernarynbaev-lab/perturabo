@@ -46,6 +46,7 @@
 		471A324B0AA955456D3726C7 /* RGBColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 911BC86C2DDA441017BC91C7 /* RGBColor.swift */; };
 		47613EA18D8B9D8F94738056 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B81013818310689F406C2748 /* HomeView.swift */; };
 		4816BD24F366D4ABCAFE692A /* AgentBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA153749AB9FDA52AFFC609F /* AgentBackend.swift */; };
+		48760ABB76FE0D8714AEB671 /* HarnessBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9104B6E7AB8D5D55AA43B2 /* HarnessBackend.swift */; };
 		491A59F3BFD9BC25B0DD8D97 /* AgentDifference.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDBBC8C91B13F78F1422C75E /* AgentDifference.swift */; };
 		4B964A10BCE01FD999B40CDE /* Draft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701FED34747591616CC8BBF6 /* Draft.swift */; };
 		4BF687CDAA48F3FEF8C21B40 /* DebugCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDDC3EDF6B7A100BB26D5D79 /* DebugCommands.swift */; };
@@ -57,6 +58,7 @@
 		54CEBDDC24EDB1C6756FA23B /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA9EAE4D4E0097EE34767B7 /* AppModel.swift */; };
 		5B17FC453C09C587D8DA31DE /* GroupPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBA849017EE58F05101C8B5E /* GroupPageView.swift */; };
 		5B8A7D186E92919317D123A2 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4799DDF18C6C199606DAF7CB /* LoginItem.swift */; };
+		5DF2E996D248268D6E3F80AE /* HarnessText.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAB769C868EB4AADB4DF2975 /* HarnessText.swift */; };
 		619BD80C5A4C1EEBC49D0973 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = D02753DFB02321FC00570DE8 /* Localization.swift */; };
 		680FB8F528E02DE8BF8C7341 /* MockBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CAA36803623AC613DC06B41 /* MockBackend.swift */; };
 		6A92A36A375C39D35566090D /* AgentTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A1909DE59C4ACC314B6360D /* AgentTile.swift */; };
@@ -76,6 +78,7 @@
 		84981DA3A61E53416EAD89C3 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = F91E022C38116587FFB9642E /* Status.swift */; };
 		85F43C3E736CEB4CD4A6DDC2 /* Loader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B5E67A6B2573F5AD9C9AB74 /* Loader.swift */; };
 		8C8B46FAE2F93E15AB026446 /* Placeholders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D4F5546C4EA7EAEB45E68F2 /* Placeholders.swift */; };
+		91419853C652AE3CDB69AD0C /* HarnessText.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAB769C868EB4AADB4DF2975 /* HarnessText.swift */; };
 		9256313FA07EB8B8C03C2E0A /* AgentBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA153749AB9FDA52AFFC609F /* AgentBackend.swift */; };
 		9385B4EA4BB0E470E355D50E /* Group.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96ED286F4BA51FE74D725B38 /* Group.swift */; };
 		93E294B58656D799B7A15097 /* MockGroups.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692816C8F40125555A860BD7 /* MockGroups.swift */; };
@@ -89,6 +92,8 @@
 		AE8E51CAB879024140BE5562 /* MockBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CAA36803623AC613DC06B41 /* MockBackend.swift */; };
 		B0350D5C6D7A0FF267CB1F4B /* HarnessProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C36FC4FA3570D2A30D971E5 /* HarnessProcess.swift */; };
 		B13D3D2FDCC1D11F478E10A5 /* ApprovalsOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7D28896A89C389FDF0419E5 /* ApprovalsOverlay.swift */; };
+		B75DD98BF00E7E56B89C4B21 /* HarnessBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E9104B6E7AB8D5D55AA43B2 /* HarnessBackend.swift */; };
+		B7D8883A5B623E2F12ACA44F /* HarnessBackendTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BEB84113577E20E1A7D7A5D /* HarnessBackendTests.swift */; };
 		BD7B102CC305D931EEFCCFD6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DEB01F2B948F057050976F66 /* Localizable.xcstrings */; };
 		BEDBA6C39DFB092523B766AA /* Run.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D2647F5FD13EA8FA595DDB3 /* Run.swift */; };
 		C08B750018B8A961BBFB7DE2 /* TemplatesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3495BDE2A934FCDE91DEADED /* TemplatesView.swift */; };
@@ -100,6 +105,7 @@
 		CCC9FA70F9F4E271BCA9DC37 /* EditBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7199CC3F93621CAD84B0FE41 /* EditBar.swift */; };
 		D3B8A71A3BDF7EBF733D2DA1 /* Draft.swift in Sources */ = {isa = PBXBuildFile; fileRef = 701FED34747591616CC8BBF6 /* Draft.swift */; };
 		DAFCE26119FA9551AAF33D87 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39D5C37A35FA287F95BAECC2 /* Theme.swift */; };
+		DC1A24783317A95196CFC4DD /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = DEB01F2B948F057050976F66 /* Localizable.xcstrings */; };
 		DEAF4909BF7E2FB9BFE045B3 /* GroupInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = B411092D1B96038D8C0D5F34 /* GroupInspector.swift */; };
 		E0003A2580E0B3D09EEC6083 /* AgentBuilderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1955855557A4CB6EB18D00FB /* AgentBuilderApp.swift */; };
 		E04BF620AB9D27D813ECB944 /* SettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4B73C814CF83F3B266850A0 /* SettingsTests.swift */; };
@@ -153,9 +159,11 @@
 		4BA9EAE4D4E0097EE34767B7 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		4CAA36803623AC613DC06B41 /* MockBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockBackend.swift; sourceTree = "<group>"; };
 		4D2647F5FD13EA8FA595DDB3 /* Run.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Run.swift; sourceTree = "<group>"; };
+		4E9104B6E7AB8D5D55AA43B2 /* HarnessBackend.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HarnessBackend.swift; sourceTree = "<group>"; };
 		53D76B49650FBBF2D29CE8D6 /* contract */ = {isa = PBXFileReference; lastKnownFileType = folder; name = contract; path = "../perturabo-backend/testdata/contract"; sourceTree = SOURCE_ROOT; };
 		558CBBEE70232D32C58EA25F /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
 		5B5E67A6B2573F5AD9C9AB74 /* Loader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Loader.swift; sourceTree = "<group>"; };
+		5BEB84113577E20E1A7D7A5D /* HarnessBackendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HarnessBackendTests.swift; sourceTree = "<group>"; };
 		5EE16F245D35AB4414AE7E6A /* AgentPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentPage.swift; sourceTree = "<group>"; };
 		5F10B783751BFF7CF3DE7789 /* MockBackendTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockBackendTests.swift; sourceTree = "<group>"; };
 		63AFE2FCDE9F49CBF67F824B /* DraftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraftView.swift; sourceTree = "<group>"; };
@@ -197,6 +205,7 @@
 		DE666A5DB7F791EDD2D4F623 /* HarnessClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HarnessClientTests.swift; sourceTree = "<group>"; };
 		DEB01F2B948F057050976F66 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		E5501BA1C41F04C8FC1F9069 /* DraftEditorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DraftEditorTests.swift; sourceTree = "<group>"; };
+		EAB769C868EB4AADB4DF2975 /* HarnessText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HarnessText.swift; sourceTree = "<group>"; };
 		EDDC3EDF6B7A100BB26D5D79 /* DebugCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugCommands.swift; sourceTree = "<group>"; };
 		EE764B6764352E11FF5030FF /* BeforeAfter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BeforeAfter.swift; sourceTree = "<group>"; };
 		F477AC7B8953E34E4C27DC75 /* AgentPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentPageView.swift; sourceTree = "<group>"; };
@@ -317,9 +326,11 @@
 		51F8EC5F27C043DE7912B6F1 /* Harness */ = {
 			isa = PBXGroup;
 			children = (
+				4E9104B6E7AB8D5D55AA43B2 /* HarnessBackend.swift */,
 				FCB1B196BE812F211E9A1E00 /* HarnessClient.swift */,
 				3A57A381FF4BB551F4CEADDB /* HarnessJSON.swift */,
 				6C36FC4FA3570D2A30D971E5 /* HarnessProcess.swift */,
+				EAB769C868EB4AADB4DF2975 /* HarnessText.swift */,
 			);
 			path = Harness;
 			sourceTree = "<group>";
@@ -418,6 +429,7 @@
 				479B1214FB56BE3EA6BBC8F5 /* ConnectionEditorTests.swift */,
 				E5501BA1C41F04C8FC1F9069 /* DraftEditorTests.swift */,
 				375CAFB3480344C10B4B64DE /* GroupTests.swift */,
+				5BEB84113577E20E1A7D7A5D /* HarnessBackendTests.swift */,
 				DE666A5DB7F791EDD2D4F623 /* HarnessClientTests.swift */,
 				BC1108D60F27F4F7B0B2E6C1 /* HarnessJSONTests.swift */,
 				5F10B783751BFF7CF3DE7789 /* MockBackendTests.swift */,
@@ -592,6 +604,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DC1A24783317A95196CFC4DD /* Localizable.xcstrings in Resources */,
 				E91B2702688B121C2F962A91 /* contract in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -629,11 +642,14 @@
 				9385B4EA4BB0E470E355D50E /* Group.swift in Sources */,
 				36C2D11B12B739934A983DF8 /* GroupPage.swift in Sources */,
 				FA7CFFFEBB54564EC0820E0E /* GroupTests.swift in Sources */,
+				48760ABB76FE0D8714AEB671 /* HarnessBackend.swift in Sources */,
+				B7D8883A5B623E2F12ACA44F /* HarnessBackendTests.swift in Sources */,
 				E8C7E6D225A468BBFB26BBD1 /* HarnessClient.swift in Sources */,
 				F81A8E040C642797DCEF3A4A /* HarnessClientTests.swift in Sources */,
 				F9AA968674F615B1A614E8A0 /* HarnessJSON.swift in Sources */,
 				1321FAB5F03C9455F4868671 /* HarnessJSONTests.swift in Sources */,
 				B0350D5C6D7A0FF267CB1F4B /* HarnessProcess.swift in Sources */,
+				91419853C652AE3CDB69AD0C /* HarnessText.swift in Sources */,
 				C1227D449E82DC55B8061D4E /* JiraScope.swift in Sources */,
 				705EDCA2F48F8F76121C0EAA /* Labels.swift in Sources */,
 				85F43C3E736CEB4CD4A6DDC2 /* Loader.swift in Sources */,
@@ -692,9 +708,11 @@
 				7DAD073B1A83D10CB54B2FAB /* GroupPage.swift in Sources */,
 				5B17FC453C09C587D8DA31DE /* GroupPageView.swift in Sources */,
 				E643944134DF89210743A105 /* GroupsView.swift in Sources */,
+				B75DD98BF00E7E56B89C4B21 /* HarnessBackend.swift in Sources */,
 				51B71994571DD3020CB0FEFA /* HarnessClient.swift in Sources */,
 				148D91B6E561E26DFFCBF178 /* HarnessJSON.swift in Sources */,
 				9C00ADEAD10DEC406341937B /* HarnessProcess.swift in Sources */,
+				5DF2E996D248268D6E3F80AE /* HarnessText.swift in Sources */,
 				47613EA18D8B9D8F94738056 /* HomeView.swift in Sources */,
 				133B5F94C48A2A6E48B6AF74 /* Inputs.swift in Sources */,
 				A6E6B2DBFD47257D4A7162AB /* JiraScope.swift in Sources */,

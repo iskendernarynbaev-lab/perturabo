@@ -82,12 +82,13 @@ final class HarnessJSONTests: XCTestCase {
     }
 
     func testProblems() throws {
-        XCTAssertEqual(try read("problems.json", as: [HarnessProblem].self), [
+        let problems: [HarnessProblem] = try read("problems.json")
+        for known in [
             HarnessProblem(code: "hello_required"),
             HarnessProblem(code: "protocol_mismatch", params: ["app": "2", "harness": "1"]),
             HarnessProblem(code: "offline", action: .retry),
             HarnessProblem(code: "token_expired", action: .reconnect(.jira)),
-        ])
+        ] { XCTAssertTrue(problems.contains(known), known.code) }
     }
 
     func testEvents() throws {
